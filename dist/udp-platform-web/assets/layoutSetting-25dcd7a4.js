@@ -1,0 +1,1 @@
+const a={layout:[],layoutBaseInfo:{dataSet:[],report:[],indexCard:[],dataSourceId:"",reportTags:[],cardIndexTags:[],indexTags:[]},condition:[],draggable:!0,resizable:!0,margin:[20,20],colNum:12,rowHeight:100,bgLayout:[],_w_h_radio:3};export{a as s};

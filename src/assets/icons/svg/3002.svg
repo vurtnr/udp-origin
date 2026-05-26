@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="23px" viewBox="0 0 24 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>星星备份</title>
+    <g id="临时" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="星星备份" transform="translate(0.500000, 0.500000)" fill="#171A1D" fill-rule="nonzero">
+            <path d="M11.412709,17.76 L4.359259,21.7082 L5.934589,13.7799 L0,8.2918 L8.027039,7.34006 L11.412709,0 L14.798309,7.34006 L22.825309,8.2918 L16.890809,13.7799 L18.466109,21.7082 L11.412709,17.76 Z M11.412709,15.468 L15.659409,17.8451 L14.710909,13.0717 L18.284009,9.7674 L13.451109,9.19434 L11.412709,4.77502 L9.374249,9.19434 L4.541319,9.7674 L8.114419,13.0717 L7.165939,17.8451 L11.412709,15.468 Z" id="形状"></path>
+        </g>
+    </g>
+</svg>

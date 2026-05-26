@@ -1,0 +1,366 @@
+{
+  "id": "4814150",
+  "name": "天合光能2",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "38079047",
+      "name": "FX-实心向右箭头",
+      "font_class": "arrow-right-white",
+      "unicode": "e7b9",
+      "unicode_decimal": 59321
+    },
+    {
+      "icon_id": "38493975",
+      "name": "专题",
+      "font_class": "spesubject",
+      "unicode": "e6dc",
+      "unicode_decimal": 59100
+    },
+    {
+      "icon_id": "18174926",
+      "name": "双箭头,双角符,下",
+      "font_class": "double-arrow-down",
+      "unicode": "ea4e",
+      "unicode_decimal": 59982
+    },
+    {
+      "icon_id": "44867269",
+      "name": "u3921_mouseover",
+      "font_class": "u3921_mouseover",
+      "unicode": "e650",
+      "unicode_decimal": 58960
+    },
+    {
+      "icon_id": "44867268",
+      "name": "u3913_mouseover",
+      "font_class": "u3913_mouseover",
+      "unicode": "e651",
+      "unicode_decimal": 58961
+    },
+    {
+      "icon_id": "44867267",
+      "name": "u3917_mouseover",
+      "font_class": "u3917_mouseover",
+      "unicode": "e652",
+      "unicode_decimal": 58962
+    },
+    {
+      "icon_id": "18311575",
+      "name": "设 置",
+      "font_class": "setSlide",
+      "unicode": "e64d",
+      "unicode_decimal": 58957
+    },
+    {
+      "icon_id": "44252398",
+      "name": "green",
+      "font_class": "green",
+      "unicode": "e784",
+      "unicode_decimal": 59268
+    },
+    {
+      "icon_id": "44252399",
+      "name": "red",
+      "font_class": "red",
+      "unicode": "e783",
+      "unicode_decimal": 59267
+    },
+    {
+      "icon_id": "44179787",
+      "name": "delCom",
+      "font_class": "delCom",
+      "unicode": "e64c",
+      "unicode_decimal": 58956
+    },
+    {
+      "icon_id": "44123530",
+      "name": "chooseCondition",
+      "font_class": "chooseCondition",
+      "unicode": "e64b",
+      "unicode_decimal": 58955
+    },
+    {
+      "icon_id": "44055111",
+      "name": "set",
+      "font_class": "set",
+      "unicode": "e64a",
+      "unicode_decimal": 58954
+    },
+    {
+      "icon_id": "44024604",
+      "name": "updateRecord",
+      "font_class": "updateRecord",
+      "unicode": "e649",
+      "unicode_decimal": 58953
+    },
+    {
+      "icon_id": "44008240",
+      "name": "arrowDown",
+      "font_class": "arrowDown",
+      "unicode": "e648",
+      "unicode_decimal": 58952
+    },
+    {
+      "icon_id": "40193247",
+      "name": "12展开收起_展开",
+      "font_class": "arrowUp",
+      "unicode": "e690",
+      "unicode_decimal": 59024
+    },
+    {
+      "icon_id": "43996770",
+      "name": "柱线图",
+      "font_class": "EColumnLine",
+      "unicode": "e762",
+      "unicode_decimal": 59234
+    },
+    {
+      "icon_id": "43991057",
+      "name": "addPlusBlue",
+      "font_class": "addPlusBlue",
+      "unicode": "e646",
+      "unicode_decimal": 58950
+    },
+    {
+      "icon_id": "43984975",
+      "name": "addPlus",
+      "font_class": "addPlus",
+      "unicode": "e643",
+      "unicode_decimal": 58947
+    },
+    {
+      "icon_id": "43985884",
+      "name": "delPlus",
+      "font_class": "delPlus",
+      "unicode": "e644",
+      "unicode_decimal": 58948
+    },
+    {
+      "icon_id": "43985926",
+      "name": "addPlusGray",
+      "font_class": "addPlusGray",
+      "unicode": "e645",
+      "unicode_decimal": 58949
+    },
+    {
+      "icon_id": "43979472",
+      "name": "del",
+      "font_class": "del",
+      "unicode": "e641",
+      "unicode_decimal": 58945
+    },
+    {
+      "icon_id": "43975688",
+      "name": "Text",
+      "font_class": "Text",
+      "unicode": "e640",
+      "unicode_decimal": 58944
+    },
+    {
+      "icon_id": "43972989",
+      "name": "折线图",
+      "font_class": "ELine",
+      "unicode": "e755",
+      "unicode_decimal": 59221
+    },
+    {
+      "icon_id": "41904884",
+      "name": "信息",
+      "font_class": "info-tip",
+      "unicode": "e738",
+      "unicode_decimal": 59192
+    },
+    {
+      "icon_id": "43965223",
+      "name": "保存",
+      "font_class": "save",
+      "unicode": "e75f",
+      "unicode_decimal": 59231
+    },
+    {
+      "icon_id": "43965224",
+      "name": "预览",
+      "font_class": "priview",
+      "unicode": "e760",
+      "unicode_decimal": 59232
+    },
+    {
+      "icon_id": "43965253",
+      "name": "基本信息",
+      "font_class": "baseInfo",
+      "unicode": "e761",
+      "unicode_decimal": 59233
+    },
+    {
+      "icon_id": "43962383",
+      "name": "表格",
+      "font_class": "ETable",
+      "unicode": "e757",
+      "unicode_decimal": 59223
+    },
+    {
+      "icon_id": "43962384",
+      "name": "环形图",
+      "font_class": "ECircular",
+      "unicode": "e758",
+      "unicode_decimal": 59224
+    },
+    {
+      "icon_id": "43962388",
+      "name": "条形图",
+      "font_class": "Ebar",
+      "unicode": "e756",
+      "unicode_decimal": 59222
+    },
+    {
+      "icon_id": "43962389",
+      "name": "饼图",
+      "font_class": "EPie",
+      "unicode": "e754",
+      "unicode_decimal": 59220
+    },
+    {
+      "icon_id": "43962392",
+      "name": "柱图",
+      "font_class": "EColumn",
+      "unicode": "e753",
+      "unicode_decimal": 59219
+    },
+    {
+      "icon_id": "43962393",
+      "name": "面积图",
+      "font_class": "ELineArea",
+      "unicode": "e752",
+      "unicode_decimal": 59218
+    },
+    {
+      "icon_id": "43962394",
+      "name": "进度条",
+      "font_class": "Progress",
+      "unicode": "e751",
+      "unicode_decimal": 59217
+    },
+    {
+      "icon_id": "43962438",
+      "name": "排行榜",
+      "font_class": "TopRank",
+      "unicode": "e75d",
+      "unicode_decimal": 59229
+    },
+    {
+      "icon_id": "43962439",
+      "name": "指标卡饼",
+      "font_class": "CardWithPie",
+      "unicode": "e75c",
+      "unicode_decimal": 59228
+    },
+    {
+      "icon_id": "43962440",
+      "name": "指标卡柱",
+      "font_class": "CardWithBar",
+      "unicode": "e75b",
+      "unicode_decimal": 59227
+    },
+    {
+      "icon_id": "43962441",
+      "name": "指标",
+      "font_class": "Card",
+      "unicode": "e75a",
+      "unicode_decimal": 59226
+    },
+    {
+      "icon_id": "43962524",
+      "name": "指标卡线",
+      "font_class": "CardWithLine",
+      "unicode": "e75e",
+      "unicode_decimal": 59230
+    },
+    {
+      "icon_id": "43281782",
+      "name": "返回",
+      "font_class": "fanhui",
+      "unicode": "e6cd",
+      "unicode_decimal": 59085
+    },
+    {
+      "icon_id": "31833790",
+      "name": "编辑",
+      "font_class": "bianji",
+      "unicode": "e737",
+      "unicode_decimal": 59191
+    },
+    {
+      "icon_id": "12097561",
+      "name": "04信息设置",
+      "font_class": "xinxishezhi",
+      "unicode": "e613",
+      "unicode_decimal": 58899
+    },
+    {
+      "icon_id": "11372659",
+      "name": "更多",
+      "font_class": "gengduo",
+      "unicode": "e8af",
+      "unicode_decimal": 59567
+    },
+    {
+      "icon_id": "43176043",
+      "name": "工作台",
+      "font_class": "workbenches",
+      "unicode": "e74e",
+      "unicode_decimal": 59214
+    },
+    {
+      "icon_id": "43176048",
+      "name": "我的订阅",
+      "font_class": "collect",
+      "unicode": "e750",
+      "unicode_decimal": 59216
+    },
+    {
+      "icon_id": "43176049",
+      "name": "数据市场",
+      "font_class": "dataMarket",
+      "unicode": "e74f",
+      "unicode_decimal": 59215
+    },
+    {
+      "icon_id": "42815880",
+      "name": "指标卡片",
+      "font_class": "com-index",
+      "unicode": "e740",
+      "unicode_decimal": 59200
+    },
+    {
+      "icon_id": "42815882",
+      "name": "我的常用",
+      "font_class": "com-popular",
+      "unicode": "e73e",
+      "unicode_decimal": 59198
+    },
+    {
+      "icon_id": "42815918",
+      "name": "banner",
+      "font_class": "com-banner",
+      "unicode": "e741",
+      "unicode_decimal": 59201
+    },
+    {
+      "icon_id": "43030365",
+      "name": "资讯",
+      "font_class": "com-news",
+      "unicode": "e749",
+      "unicode_decimal": 59209
+    },
+    {
+      "icon_id": "43030366",
+      "name": "待办",
+      "font_class": "com-representative",
+      "unicode": "e747",
+      "unicode_decimal": 59207
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "4814150",
+  "name": "天合光能2",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "43176043",
+      "name": "工作台",
+      "font_class": "workbenches",
+      "unicode": "e74e",
+      "unicode_decimal": 59214
+    },
+    {
+      "icon_id": "43176048",
+      "name": "我的订阅",
+      "font_class": "collect",
+      "unicode": "e750",
+      "unicode_decimal": 59216
+    },
+    {
+      "icon_id": "43176049",
+      "name": "数据市场",
+      "font_class": "dataMarket",
+      "unicode": "e74f",
+      "unicode_decimal": 59215
+    },
+    {
+      "icon_id": "42815880",
+      "name": "指标卡片",
+      "font_class": "com-index",
+      "unicode": "e740",
+      "unicode_decimal": 59200
+    },
+    {
+      "icon_id": "42815882",
+      "name": "我的常用",
+      "font_class": "com-popular",
+      "unicode": "e73e",
+      "unicode_decimal": 59198
+    },
+    {
+      "icon_id": "42815918",
+      "name": "banner",
+      "font_class": "com-banner",
+      "unicode": "e741",
+      "unicode_decimal": 59201
+    },
+    {
+      "icon_id": "43030365",
+      "name": "资讯",
+      "font_class": "com-news",
+      "unicode": "e749",
+      "unicode_decimal": 59209
+    },
+    {
+      "icon_id": "43030366",
+      "name": "待办",
+      "font_class": "com-representative",
+      "unicode": "e747",
+      "unicode_decimal": 59207
+    }
+  ]
+}

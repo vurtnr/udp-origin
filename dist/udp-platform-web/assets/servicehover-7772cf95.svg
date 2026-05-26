@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="56px" height="59px" viewBox="0 0 56 59" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>数据服务-悬浮</title>
+    <defs>
+        <linearGradient x1="9.58450946%" y1="7.0120901%" x2="50%" y2="86.0969561%" id="linearGradient-1">
+            <stop stop-color="#148EF8" offset="0%"></stop>
+            <stop stop-color="#1461EA" offset="55.8995814%"></stop>
+            <stop stop-color="#132CE3" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="21.1925946%" x2="72.6034568%" y2="80.4841434%" id="linearGradient-2">
+            <stop stop-color="#E0EFFF" offset="0%"></stop>
+            <stop stop-color="#EFF4FF" stop-opacity="0.932629138" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="21.6224422%" y1="19.5158566%" x2="71.336406%" y2="80.4841434%" id="linearGradient-3">
+            <stop stop-color="#E8F2FF" offset="0%"></stop>
+            <stop stop-color="#B7D4FF" offset="100%"></stop>
+        </linearGradient>
+        <path d="M5,0 L37.1443299,0 C39.9057536,-5.07265313e-16 42.1443299,2.23857625 42.1443299,5 L42.1443299,27.9072165 C42.1443299,30.6686402 39.9057536,32.9072165 37.1443299,32.9072165 L5,32.9072165 C2.23857625,32.9072165 1.90263544e-15,30.6686402 0,27.9072165 L0,5 C-1.2263553e-15,2.23857625 2.23857625,5.07265313e-16 5,0 Z" id="path-4"></path>
+        <linearGradient x1="50%" y1="2.75018064%" x2="50%" y2="100%" id="linearGradient-6">
+            <stop stop-color="#1484F8" offset="0%"></stop>
+            <stop stop-color="#134BE3" offset="100%"></stop>
+        </linearGradient>
+        <filter x="-57.7%" y="-92.4%" width="215.5%" height="284.8%" filterUnits="objectBoundingBox" id="filter-7">
+            <feGaussianBlur stdDeviation="8" in="SourceGraphic"></feGaussianBlur>
+        </filter>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Apple-TV备份-2" transform="translate(-977.000000, -494.000000)">
+            <g id="数据服务-悬浮" transform="translate(977.000000, 494.000000)">
+                <rect id="矩形" x="0" y="3" width="56" height="56"></rect>
+                <g id="编组-21" transform="translate(2.855670, 0.000000)">
+                    <path d="M5,0 L37.1443299,0 C39.9040686,0.00431716713 42.1419462,2.24026422 42.1486452,4.99999814 L42.1709424,30.8350534 C42.1776391,33.5964724 39.9409958,35.8369799 37.179573,35.8393631 C37.1781346,35.8393644 37.1766962,35.839365 37.1752577,35.8350515 L5.03092784,35.8350515 C2.27118917,35.8307344 0.0333115191,33.5947873 0.0266125317,30.8350534 L0.00431530334,4.99999814 C-0.00238141404,2.23857914 2.23426198,-0.00192830435 4.9956847,-0.00431158058 C4.99712313,-0.00431282203 4.99856157,-0.00431344276 5,0 Z" id="矩形" fill="url(#linearGradient-1)"></path>
+                    <path d="M13.6907216,18.5876289 L45.8350515,18.5876289 C48.5964753,18.5876289 50.8350515,20.8262051 50.8350515,23.5876289 L50.8350515,46.4948454 C50.8350515,49.2562691 48.5964753,51.4948454 45.8350515,51.4948454 L13.6907216,51.4948454 C10.9292979,51.4948454 8.69072165,49.2562691 8.69072165,46.4948454 L8.69072165,23.5876289 C8.69072165,20.8262051 10.9292979,18.5876289 13.6907216,18.5876289 Z" id="矩形备份-23" stroke="url(#linearGradient-3)" fill="url(#linearGradient-2)"></path>
+                    <g id="形状结合" transform="translate(8.690722, 18.587629)">
+                        <mask id="mask-5" fill="white">
+                            <use xlink:href="#path-4"></use>
+                        </mask>
+                        <g id="蒙版"></g>
+                        <path d="M33.4845258,-1.73195876 L33.4845361,16.2474227 C33.4845361,20.6657007 29.9028141,24.2474227 25.4845361,24.2474227 L-8.08247423,24.2470412 L-8.08247423,6.26804124 C-8.08247423,1.84976324 -4.50075223,-1.73195876 -0.0824742268,-1.73195876 L33.4845258,-1.73195876 Z" fill="url(#linearGradient-6)" opacity="0.626895723" filter="url(#filter-7)" mask="url(#mask-5)"></path>
+                    </g>
+                </g>
+                <g id="编组-37" transform="translate(18.000000, 25.000000)">
+                    <circle id="椭圆形" fill="#FFFFFF" cx="15" cy="3" r="3"></circle>
+                    <circle id="椭圆形备份-27" fill="#FFFFFF" cx="15" cy="16" r="3"></circle>
+                    <circle id="椭圆形备份-28" fill="#FFFFFF" cx="4" cy="4" r="2"></circle>
+                    <circle id="椭圆形备份-30" fill="#FFFFFF" cx="2.5" cy="15.5" r="2.5"></circle>
+                    <circle id="椭圆形备份-29" fill="#FFFFFF" cx="26" cy="4" r="2"></circle>
+                    <circle id="椭圆形备份-31" fill="#FFFFFF" cx="27.5" cy="15.5" r="2.5"></circle>
+                    <polyline id="路径-41" stroke="#FFFFFF" stroke-width="2" points="4 4 15.08 16 27 3"></polyline>
+                    <polyline id="路径-41" stroke="#FFFFFF" stroke-width="2" transform="translate(15.500000, 9.500000) scale(1, -1) translate(-15.500000, -9.500000) " points="3 4 15 16 28 3"></polyline>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

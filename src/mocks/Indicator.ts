@@ -1,0 +1,52 @@
+import { Indicator } from '@/types/report/slides';
+
+export const Indicators: Indicator[] = [
+  {
+    id:'0',
+    title:'财经',
+    list:[
+      {
+        id:'1',
+        title:'各BU情况汇总(净利润)',
+        type:'bar',
+        width:'400px',
+        height:'300px',
+    },
+      {
+        id:'2',
+        title:'销售收入(百万元)',
+        type:'line',
+        width:'400px',
+        height:'300px',
+      },
+      {
+        id:'3',
+        title:'经营费用(百万元)',
+        type:'pie',
+        width:'400px',
+        height:'300px',
+      },
+      {
+        id:'4',
+        title:'经营费用(百万元)',
+        type:'area',
+        width:'400px',
+        height:'300px',
+      },
+      {
+        id:'5',
+        title:'经营费用(百万元)',
+        type:'ring',
+        width:'400px',
+        height:'300px',
+      },
+      {
+        id:'6',
+        title:'经营费用(百万元)',
+        type:'column',
+        width:'400px',
+        height:'300px',
+      }
+    ]
+  }
+];

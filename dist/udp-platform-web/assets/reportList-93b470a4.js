@@ -1,0 +1,1 @@
+import{d as t}from"./chunk-pinia-b80bc4a7.js";const r=t("reportPinia",{state:()=>({reportList:[]}),getters:{getReportList:t=>t.reportList},actions:{setReportList(t){this.reportList=t}}});export{r as u};

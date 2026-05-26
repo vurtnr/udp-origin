@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>A+</title>
+    <g id="A+" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组" transform="translate(0.000000, 3.130127)" fill="#000000" fill-rule="nonzero">
+            <path d="M5.09478379,11.1394425 L8.03076089,3.36773844 L10.966738,11.1394425 M6.82182915,0 L0,17.2704536 L2.76327256,17.2704536 L4.14490885,13.557306 L11.8302607,13.557306 L13.211897,17.2704536 L15.9751695,17.2704536 L9.23969264,0 L6.82182915,0 Z" id="形状"></path>
+        </g>
+        <g id="编组" transform="translate(15.955688, 7.743198)" fill="#000000" fill-rule="nonzero">
+            <polygon id="路径" points="3.44756208 3.44756208 3.44756208 0 4.59674944 0 4.59674944 3.44756208 8.04431152 3.44756208 8.04431152 4.59674944 4.59674944 4.59674944 4.59674944 8.04431152 3.44756208 8.04431152 3.44756208 4.59674944 0 4.59674944 0 3.44756208"></polygon>
+        </g>
+    </g>
+</svg>

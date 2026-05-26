@@ -1,0 +1,6 @@
+@use './variables.module.scss';
+
+.ant-btn-two-chinese-chars>*:not(.anticon) {
+  margin-right: 0 !important;
+  letter-spacing: unset !important;
+}

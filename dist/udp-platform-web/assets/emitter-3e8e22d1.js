@@ -1,0 +1,1 @@
+import{m as T}from"./chunk-vendors-small-748d7d8f.js";var _=(T=>(T.RICH_TEXT_COMMAND="RICH_TEXT_COMMAND",T.OPEN_CHART_DATA_EDITOR="OPEN_CHART_DATA_EDITOR",T.OPEN_LATEX_EDITOR="OPEN_LATEX_EDITOR",T))(_||{});const E=T();export{_ as E,E as e};

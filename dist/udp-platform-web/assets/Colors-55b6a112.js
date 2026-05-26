@@ -1,0 +1,1 @@
+const l=[{label:"蓝色",value:"#4dabf7"},{label:"绿色",value:"#69db7c"},{label:"青色",value:"#38d9a9"},{label:"橙色",value:"#ffa94d"},{label:"紫色",value:"#b197fc"},{label:"粉色",value:"#f783ac"},{label:"黄色",value:"#ffd43b"},{label:"红色",value:"#ff6b6b"},{label:"深蓝色",value:"#228be6"},{label:"灰色",value:"#adb5bd"}];export{l as c};

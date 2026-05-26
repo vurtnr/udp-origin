@@ -1,0 +1,163 @@
+@import './variables.module.scss';
+#app {
+  .nav-menu {
+    display: flex;
+    //flex:1;
+    //margin: 0 188px 0 0;
+    background-color: $base-menu-background;
+
+    // reset element-ui css
+    .horizontal-collapse-transition {
+      transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
+    }
+
+    .scrollbar-wrapper {
+      overflow-x: hidden !important;
+    }
+
+    .el-scrollbar__bar.is-vertical {
+      right: 0;
+    }
+
+    .is-horizontal {
+      display: none;
+    }
+
+
+    .svg-icon {
+      margin-right: 16px;
+    }
+
+    .el-menu {
+      border: none;
+      height: 100%;
+      width: 100% !important;
+      justify-content: center;
+      background-color: transparent;
+    }
+
+    .el-menu-item,
+    .menu-title {
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      // background-color: #fff !important;
+      font-size: 16px;
+      font-family: 'PingFangSC-Medium','PingFang SC Medium','PingFang SC';
+      font-weight: 500;
+      color: #171A1D;
+      &:hover {
+        color: var(--el-color-primary);
+      }
+    }
+    .el-menu-item.submenu-title-noDropdown:hover {
+      background-color: transparent;
+    }
+    .el-menu-item .el-menu-tooltip__trigger {
+      display: inline-block !important;
+    }
+    .el-menu--horizontal .el-menu-item:not(.is-disabled):focus {
+      background-color: transparent;
+    }
+    .el-menu-item.is-active {
+      .menu-title {
+        //color: --el-color-primary;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: calc(20% + 7px);
+          bottom: 3px;
+          width: 50%;
+          height: 4px;
+          border-radius: 3px;
+          background-color: var(--el-color-primary);
+        }
+      }
+    }
+    // menu hover
+    .sub-menu-title-noDropdown,
+    .el-sub-menu__title {
+      &:hover {
+        background: #fff !important;
+        color: var(--el-color-primary);
+      }
+    }
+
+    .el-sub-menu {
+      &__icon-arrow {
+        margin-top: -8px;
+        font-size: 16px;
+        svg {
+          display: none;
+        }
+        &::before {
+          width: 1em;
+          height: 1em;
+          content: url(../icons/svg/arrow-down-s-line.svg);
+        }
+      }
+      &.is-active {
+        .menu-title {
+          color: var(--el-color-primary);
+        }
+      }
+    }
+
+    // 有子级的一级菜单
+    .el-sub-menu__title {
+      position: relative;
+      &:hover {
+        &::before {
+          content: '';
+          position: absolute;
+          left: calc(10% + 8px);
+          bottom: 3px;
+          width: 70%;
+          height:3px;
+          border-radius: 1.5px;
+          background-color: var(--el-color-primary);
+        }
+      }
+    }
+  }
+}
+
+// 二级菜单
+.el-popper {
+  // display: block !important; // 调试
+  border: 0;
+  .el-menu--horizontal {
+    border-bottom: 0;
+    // transform: translateY(-6px);
+    margin-top:-6px;
+    background: transparent !important;
+    .el-menu--popup {
+      //min-width: 120px;
+      border: 2px solid #fff;
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(244, 245, 248, 1) 0%, rgba(244, 245, 248, 1) 0%, rgba(255, 255, 255, 1) 100%, rgba(255, 255, 255, 1) 100%);
+      box-shadow: 0 0 8px rgba(30, 98, 255, 0.149019607843137);
+    }
+    .el-menu-item {
+      padding: 0 16px !important;
+      font-size: 14px;
+      height: 36px !important;
+      //font-family: 'PingFangSC-Light', 'PingFang SC Light', 'PingFang SC';
+      color: #000;
+      &:not(.is-disabled) {
+        background-color: transparent !important;
+        &:hover {
+          color: var(--el-color-primary);
+        }
+      }
+    }
+    .el-sub-menu__title  {
+      padding: 0 16px !important;
+      font-size: 14px !important;
+      background-color: transparent !important;
+    }
+  }
+}
+
+

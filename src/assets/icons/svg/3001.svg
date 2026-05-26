@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="18px" height="21px" viewBox="0 0 18 21" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>待办备份</title>
+    <g id="临时" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="待办备份" transform="translate(0.000000, 0.500000)" fill="#171A1D" fill-rule="nonzero">
+            <path d="M16,2 L2,2 L2,18 L16,18 L16,2 Z M0,0.9918 C0,0.44405 0.44749,0 0.9985,0 L16.9997,0 C17.5519,0 17.9996,0.44772 17.9997,1 L18,18.9925 C18,19.5489 17.5551,20 17.0066,20 L0.9934,20 C0.44476,20 0,19.5447 0,19.0082 L0,0.9918 Z M8.2929,11.1213 L12.5355,6.87868 L13.9497,8.2929 L8.2929,13.9497 L4.40381,10.0607 L5.81802,8.6464 L8.2929,11.1213 Z" id="形状"></path>
+        </g>
+    </g>
+</svg>

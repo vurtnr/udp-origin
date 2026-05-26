@@ -1,0 +1,1 @@
+import{k as e}from"./chunk-vendors-common-4dbc4f3e.js";const t=(t,o)=>({flipStyle:e(()=>{let e="";return t.value&&o.value?e="rotateX(180deg) rotateY(180deg)":o.value?e="rotateX(180deg)":t.value&&(e="rotateY(180deg)"),e})});export{t as u};

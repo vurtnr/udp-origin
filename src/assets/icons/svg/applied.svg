@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>转移</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="24" height="24"></rect>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Apple-TV备份-2" transform="translate(-1008.000000, -755.000000)">
+            <g id="转移" transform="translate(1008.000000, 755.000000)">
+                <mask id="mask-2" fill="white">
+                    <use xlink:href="#path-1"></use>
+                </mask>
+                <g id="蒙版"></g>
+                <g id="wenjianjiazhuanyi" mask="url(#mask-2)" fill="#8a8a8a" fill-rule="nonzero">
+                    <g transform="translate(2.000000, 3.000000)" id="形状">
+                        <path d="M10.414,2 L19,2 C19.5522847,2 20,2.44771525 20,3 L20,17 C20,17.5522847 19.5522847,18 19,18 L1,18 C0.447715253,18 0,17.5522847 0,17 L0,1 C0,0.447715254 0.447715253,0 1,0 L8.41400001,0 L10.414,2 Z M2.00000001,1.99999999 L2.00000001,16 L18,16 L18,3.99999999 L9.586,3.99999999 L7.58600001,1.99999999 L2.00000001,1.99999999 Z M10,9 L10,6 L14,10 L10,14 L10,11 L6,11 L6,9 L10,9 Z"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

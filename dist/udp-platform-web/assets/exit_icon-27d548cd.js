@@ -1,0 +1,1 @@
+const s="/udp-platform-web/assets/preview_icon-94a3da81.svg",a="/udp-platform-web/assets/save_icon-fb75c0c8.svg",e="/udp-platform-web/assets/publish_icon-dfafe24e.svg",p="/udp-platform-web/assets/exit_icon-3bc00712.svg";export{e as a,p as e,s as p,a as s};

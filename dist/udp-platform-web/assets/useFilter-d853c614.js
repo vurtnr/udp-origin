@@ -1,0 +1,1 @@
+import{k as e}from"./chunk-vendors-common-4dbc4f3e.js";const o=o=>({filter:e(()=>{if(!o.value)return"";let e="";for(const r of Object.keys(o.value))e+=`${r}(${o.value[r]}) `;return e})});export{o as u};

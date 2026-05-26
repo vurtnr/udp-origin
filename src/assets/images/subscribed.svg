@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="66px" height="66px" viewBox="0 0 66 66" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组</title>
+    <g id="指标1209" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组" transform="translate(0.000000, 0.769588)">
+            <polygon id="路径" fill="#1E62FF" fill-rule="nonzero" points="33.4464 1.23041192 64 32.5264119 64 62.0304119 63.9984 62.0288119 63.9984 62.4800119 62.4 65.2304119 62.4 60.4304119 4.8 2.83041192 0 2.83041192 3.008 1.23041192"></polygon>
+            <text id="已订阅" transform="translate(41.192388, 24.748737) rotate(-315.000000) translate(-41.192388, -24.748737) " font-family="PingFangSC-Semibold, PingFang SC" font-size="16" font-weight="500" fill="#FFFFFF">
+                <tspan x="17.1923882" y="30.7487373">已订阅</tspan>
+            </text>
+        </g>
+    </g>
+</svg>

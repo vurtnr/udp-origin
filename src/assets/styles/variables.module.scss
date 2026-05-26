@@ -1,0 +1,97 @@
+
+:root {
+  --el-menu-item-height: 59px !important;
+  --el-menu-horizontal-sub-item-height: 32px;
+  --el-menu-active-color:var(--el-color-primary)
+  --el-box-shadow-light: 0px 6px 10px rgba(222, 232, 255, 0.34);
+  --el-dropdown-menu-box-shadow:  0px 6px 10px rgba(222, 232, 255, 0.34);
+  --el-font-size-base: 14px;
+  --theme-green-color: #009240;
+  --theme-green-color-bg: rgba(0, 146, 64, 0.09803921568627451);
+  --theme-green-color-active: #009240;
+  --theme-green-color-disabled: #009240;
+  --theme-orange-color: #ea9a20;
+  --theme-orange-color-bg: rgba(234, 154, 32, 0.09803921568627451);
+  --theme-orange-color-active: #ea9a20;
+  --theme-orange-color-disabled: #ea9a20;
+  --theme-red-color: #d13039;
+  --theme-red-color-bg: rgba(209, 48, 57, 0.09803921568627451);
+  --theme-red-color-active: #d13039;
+  --theme-red-color-disabled: #d13039;
+  --el-color-primary: #1e62ff;
+}
+
+// base color
+$blue: #324157;
+$light-blue: #3a71a8;
+$red: #c03639;
+$pink: #e65d6e;
+$green: #30b08f;
+$tiffany: #4ab7bd;
+$yellow: #fec171;
+$panGreen: #30b08f;
+
+// 默认菜单主题风格
+$panGreen: #30b08f;
+
+// 默认菜单主题风格
+$base-menu-color: #333;
+$base-menu-color-active: #1e62ff;
+// $base-menu-background: #304156;
+$base-menu-background: transparent;
+$base-logo-title-color: #333;
+
+$base-menu-light-color: rgba(0, 0, 0, 0.7);
+$base-menu-light-background: #ffffff;
+$base-logo-light-title-color: #171a1d;
+
+$base-sub-menu-background: #1f2d3d;
+$base-sub-menu-hover: #001528;
+
+.theme-blue {
+  --el-color-primary: #1e62ff !important;
+  --el-color-bg-light: #e8f3ff !important;
+  --el-button-hover-color: #3f97f1 !important;
+}
+.theme-green {
+  --el-color-primary: #009240 !important;
+  --el-color-bg-light: rgba(0, 146, 64, 0.09803921568627451) !important;
+  --el-button-hover-color: #18ac57 !important;
+}
+.theme-orange {
+  --el-color-primary: #ea9a20 !important;
+  --el-color-bg-light: rgba(234, 154, 32, 0.09803921568627451) !important;
+  --el-button-hover-color: #f2b42b !important;
+}
+.theme-red {
+  --el-color-primary: #d13039 !important;
+  --el-color-bg-light: rgba(209, 48, 57, 0.09803921568627451) !important;
+  --el-button-hover-color: #e0424c !important;
+}
+$--color-success: #67c23a;
+$--color-warning: #e6a23c;
+$--color-danger: #f56c6c;
+$--color-info: #909399;
+$--table-head-bg-color: #f1f3f9;
+$--table-hover-bg-color: #dfe7ff;
+$--base-font-color: #333;
+
+// the :export directive is the magic sauce for webpack
+// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+:export {
+  menuColor: $base-menu-color;
+  menuLightColor: $base-menu-light-color;
+  menuColorActive: $base-menu-color-active;
+  menuBackground: $base-menu-background;
+  menuLightBackground: $base-menu-light-background;
+  subMenuBackground: $base-sub-menu-background;
+  subMenuHover: $base-sub-menu-hover;
+  // sideBarWidth: $base-sidebar-width;
+  logoTitleColor: $base-logo-title-color;
+  logoLightTitleColor: $base-logo-light-title-color;
+  primaryColor: --el-color-primary;
+  successColor: $--color-success;
+  dangerColor: $--color-danger;
+  infoColor: $--color-info;
+  warningColor: $--color-warning;
+}

@@ -1,0 +1,401 @@
+<style lang="scss">
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app-main-scroll {
+  .scroll-wrap {
+    width: 100%;
+    height: 100%;
+    overflow-x: scroll;
+
+    .default-header-scroll {
+      width: 100%;
+      min-width: 1920px;
+      height: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-content: flex-start;
+      padding: 0 20px;
+      line-height: 60px;
+      background-color: #fff;
+      box-sizing: border-box;
+      border: 1px solid #d9d9d9;
+
+      .default-title {
+        font-family: 'PingFangSC-Medium', 'PingFang SC Medium', 'PingFang SC';
+        font-weight: 500;
+        font-size: 16px;
+        color: #171a1d;
+
+        .el-icon {
+          vertical-align: middle;
+          margin: -2px 0 0 8px;
+          color: #1e62ff;
+        }
+      }
+
+      .default-right {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+
+        .iconfont {
+          font-size: 20px;
+          cursor: pointer;
+        }
+      }
+    }
+
+    .default-back-config-scroll {
+      width: 1920px;
+      min-width: 1920px;
+      display: flex;
+      justify-content: space-around;
+      align-content: flex-start;
+      padding-top: 35px;
+      margin: auto;
+    }
+
+    .default-back-pos {
+      width: 60px;
+      min-width: 60px;
+    }
+
+  }
+}
+
+
+
+.no-select {
+  -webkit-user-select: none;
+  /* Safari */
+  -moz-user-select: none;
+  /* Firefox */
+  -ms-user-select: none;
+  /* Internet Explorer/Edge */
+  user-select: none;
+  /* Non-prefixed version, currently supported by Chrome, Opera and Edge */
+}
+
+.grid-layout {
+  //height: auto !important;
+  min-height: 90vh !important;
+  background: #fff;
+  border: none;
+}
+
+.grid-card-layout {
+  //height: auto !important;
+  min-height: 190px !important;
+  border: #0a0a0a 1px;
+}
+
+/* .vue-grid-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: solid #ccc 1px;
+  background-color: #ccc;
+} */
+</style>
+<style lang="scss" scoped>
+.opr-btns-cont {
+  position: relative;
+  z-index: 1000;
+}
+
+
+
+
+.operate-layout,
+.template-layout {
+  margin-bottom: 21px;
+
+  .operate-comps {
+    box-shadow: 1px 1px 4px rgba(91, 90, 90, 0.5);
+    width: 60px;
+    height: auto;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background-color: #fff;
+    border-radius: 15px;
+    align-items: center;
+    margin: 0;
+    padding-top: 28px;
+
+    li,
+    .item {
+      //width: 20px;
+      height: 20px;
+      margin-bottom: 42px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      &.no-mover {
+        color: #ccc;
+      }
+    }
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .comp-name {
+      display: inline-block;
+      width: 100%;
+      font-size: 12px;
+      font-weight: normal;
+    }
+  }
+}
+
+.default-back-inner-content {
+  width: 1440px;
+  min-width: 1440px;
+}
+
+.default-back-setting-box {
+  width: 350px;
+}
+
+
+.main-container {
+  width: 100%;
+  //box-shadow: 1px 1px 3px rgba(91, 90, 90, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: auto;
+  //padding: 0 16px;
+  background-color: #fff;
+}
+
+.main-container-content {
+  width: 100%;
+}
+
+.banner {
+  width: 100%;
+  height: 212px;
+  padding: 2px 2px 2px 2px;
+  background-color: rgba(255, 255, 255, 0);
+  box-sizing: border-box;
+  //margin-top: 10px;
+}
+
+.rectangle {
+  width: 100%;
+  border: 1px dashed #1e62ff;
+  height: 386px;
+  background-color: #eaf4fb;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+
+  &.cardwrap {
+    height: auto;
+    min-height: 150px;
+    background-color: transparent;
+  }
+
+  &.card {
+    height: 160px;
+    background-color: transparent;
+
+    .theme-blue {
+      width: 100%;
+    }
+  }
+}
+
+.element {
+  width: 180px;
+  height: 32px;
+  padding: 2px 2px 2px 2px;
+  background-color: #eaf4fb;
+  box-sizing: border-box;
+  font-family: 'PingFangSC-Regular', 'PingFang SC', sans-serif;
+  color: #333333;
+  text-align: center;
+  line-height: normal;
+}
+
+.main-container-top-tags {
+  position: relative;
+
+  .ul {
+    width: 100%;
+    min-height: 68px;
+    box-sizing: border-box;
+    list-style: none;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    .li {
+      text-decoration: #eeeeee;
+      color: #171a1d;
+      cursor: pointer;
+
+      +.li {
+        margin-left: 58px;
+      }
+
+      &:hover {
+        text-underline-position: above;
+      }
+    }
+  }
+}
+
+.btm-templates-contanier {
+  width: 100%;
+  min-height: 335px;
+}
+
+.main-bottom-contanier {
+  border: 1px dashed #1e62ff;
+  margin: 22px auto;
+}
+
+.main-container-position-comp {
+  width: 100%;
+  min-height: 451px;
+  padding: 2px 2px 2px 2px;
+  border: 1px dashed transparent;
+  background-color: rgba(255, 255, 255, 0);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.tag-config {
+  z-index: 2000;
+  width: 28px;
+  height: 28px;
+  border-radius: 28px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 1px 1px 4px rgba(91, 90, 90, 0.5);
+  cursor: pointer;
+}
+
+.setting {
+  background-color: #127cf8;
+}
+
+.rabbish {
+  background-color: #ff647a;
+}
+
+.pos48px {
+  right: 48px;
+}
+
+.el-tabs__content {
+  width: 100%;
+  padding: 32px;
+  color: #6b778c;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.el-tabs__header {
+  width: 60%;
+  margin: 10px auto;
+}
+
+.publish-box {
+  display: flex;
+  flex-direction: column;
+
+  :deep(.el-date-editor--date),
+  .el-select {
+    margin-top: 12px;
+  }
+}
+
+.position-template {
+  width: 100%;
+  min-height: 451px;
+  padding: 2px 2px 2px 2px;
+  border: 1px dashed #008bd6;
+  background-color: rgba(255, 255, 255, 0);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.drag-content {
+  width: 100%;
+  //min-height: 451px;
+}
+
+.no-border {
+  border: none !important;
+}
+
+.comp-pos {
+  :deep(.carouse-main) {
+    padding: 0;
+  }
+
+  :deep(.carouse-main) {
+    li {
+      width: 33%;
+    }
+  }
+
+  :deep(.el-carousel__container) {
+    min-height: 500px;
+  }
+}
+
+.publish-dialog {
+  .el-dialog__body {
+    min-height: 200px;
+  }
+
+  .publish-box {
+    height: 200px;
+  }
+}
+
+.copy-tips {
+  border: 1px solid rgb(151, 193, 255);
+  background-color: #e8f3ff;
+  border-radius: 3px;
+  height: 40px;
+  line-height: 40px;
+  margin: 12px 0 20px;
+  font-family: PingFangSC-Regular, "PingFang SC";
+  font-size: 14px;
+  color: rgba(23, 26, 29, 0.6);
+
+  >img {
+    width: 16px;
+    height: 16px;
+    margin: 0 6px 2px 10px;
+  }
+}
+
+.main-container-content {
+  .card-item {
+    height: 158px;
+  }
+}
+</style>

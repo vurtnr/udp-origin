@@ -1,0 +1,27 @@
+.header-wrap{
+  .logo-container {
+    .logo-link {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+
+      .logo {
+        width: 1.11rem;
+        height: 0.43rem;
+        margin-right: -0.08rem;;
+        vertical-align: middle;
+      }
+      .title {
+        display: inline-block;
+        margin: 0;
+        color: #fff;
+        line-height: 0.60rem;;
+        font-size: 0.18rem;;
+        white-space: nowrap;
+        vertical-align: middle;
+      }
+    }
+  }
+}

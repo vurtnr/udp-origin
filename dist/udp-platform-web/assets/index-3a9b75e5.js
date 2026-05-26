@@ -1,0 +1,1 @@
+import{E as s}from"./chunk-element-plus-70c430fb.js";import{o,dy as e,dz as m}from"./chunk-vendors-common-4dbc4f3e.js";import"./chunk-lodash-5aafade4.js";import"./chunk-crypto-js-2e217171.js";import"./chunk-vendors-small-748d7d8f.js";const n={__name:"index",setup:n=>(o(()=>{s({type:"success",message:"服务市场建设中……"})}),(s,o)=>(e(),m("div")))};export{n as default};

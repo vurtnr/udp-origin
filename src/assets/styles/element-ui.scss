@@ -1,0 +1,785 @@
+// cover some element-ui styles
+@use './variables.module.scss';
+
+html {
+
+  /*------------- Form  -------------**/
+  .el-form-item {
+    margin-right: 30px;
+
+    &__label {
+      font-size: 14px;
+      font-weight: normal;
+      color: #171A1D;
+    }
+  }
+
+  .el-form {
+    &.--label-top {
+      &-item {
+        margin-bottom: 30px;
+      }
+    }
+  }
+
+  /*------------- Input  -------------**/
+  .el-input {
+    &__inner {
+      &::placeholder {
+        font-size: 14px;
+      }
+    }
+    .el-input-group__append button.el-button,
+    .el-input-group__append button.el-button:hover,
+    .el-input-group__append div.el-select .el-select__wrapper,
+    .el-input-group__append div.el-select:hover .el-select__wrapper,
+    .el-input-group__prepend button.el-button,
+    .el-input-group__prepend button.el-button:hover,
+    .el-input-group__prepend div.el-select .el-select__wrapper,
+    .el-input-group__prepend div.el-select:hover .el-select__wrapper {
+      margin-left: -21px;
+      background-color: var(--el-color-primary);
+      border-color: var(--el-color-primary);
+      border-radius: 0 4px 4px 0;
+      color: #fff;
+    }
+  }
+
+  /*------------- Switch  -------------**/
+  .el-switch {
+    .el-switch__core {
+      height: 18px;
+      background: transparent;
+
+      .el-switch__action {
+        width: 12px;
+        height: 12px;
+        left: 2px;
+        background-color: #e4e4e4;
+      }
+
+      .el-switch__inner .is-text {
+        color: #999;
+      }
+    }
+    &--small {
+      height: 20px;
+      .el-switch__core {
+        height: 12px;
+        min-width: 24px;
+
+        .el-switch__action {
+          width: 10px;
+          height: 10px;
+        }
+      }
+      &.is-checked {
+        .el-switch__core .el-switch__action {
+          left: calc(100% - 11px) !important;
+          background-color: #fff !important;
+        }
+
+        .el-switch__inner .is-text {
+          color: #fff;
+        }
+      }
+    }
+
+    &.is-checked {
+      .el-switch__core .el-switch__action {
+        left: calc(100% - 15px);
+      }
+      .el-switch__inner .is-text {
+        color: #fff;
+      }
+    }
+  }
+
+  /*------------- Select  -------------**/
+  .el-select-dropdown {
+    &__item {
+      &.is-hovering {
+        background-color: var(--el-color-bg-light);
+        color: var(--el-color-primary);
+      }
+      &.is-selected {
+        background-color: var(--el-color-bg-light);
+        font-weight: normal;
+      }
+    }
+    &__wrap {
+      max-height: 225px;
+    }
+  }
+
+  .el-select {
+    &__placeholder {
+      font-size: 14px;
+    }
+  }
+
+  .el-tree-select {
+    &__popper {
+      .el-tree {
+        width: 100% !important;
+        margin-right: 0 !important;
+        margin-top: 0;
+      }
+    }
+  }
+
+  /*------------- Date  -------------**/
+  .el-date {
+    &-editor {
+      .el-range-input {
+        &::placeholder {
+          font-size: 14px;
+          color: #999;
+        }
+      }
+    }
+  }
+
+  /*------------- MessageBox  -------------**/
+  .el-message-box {
+    border-width: 2px;
+    box-shadow: none;
+    background: #fff; // 移除渐变背景色，使用纯白色
+    // --el-messagebox-width: 480px;
+    --el-messagebox-width: 506px;
+
+    &__title {
+      display: flex;
+      //align-items: center;
+      font-size: 16px;
+      color: #333;
+
+      >span {
+        margin-left: 0; // 移除图标后不需要左边距
+      }
+
+      // 移除标题左侧的警告图标
+      // &::before {
+      //   content: url(../icons/svg/warning.svg)
+      // }
+    }
+
+    &__content {
+      padding: 0px 0px 20px 15px; // 移除图标后调整左边距
+      font-size: 14px;
+      color: rgba(23, 26, 29, 0.8);
+    }
+
+    &__container {
+      width: calc(100% - 30px);
+      .el-icon {
+        display: none;
+      }
+    }
+
+    &__message {
+      padding: 0 !important;
+    }
+
+    &__btns {
+      padding-top: 12px;
+      padding-bottom: 2px;
+      border-top: 1px solid #dde5ed;
+
+      .el-button {
+        width: 76px;
+      }
+    }
+  }
+
+  /*------------- Pagination  -------------**/
+  .pagination-container {
+
+    .el-pager li,
+    .page-total {
+      font-size: 12px !important;
+    }
+  }
+
+  /*------------- Table  -------------**/
+  .el-table {
+    font-size: 14px;
+    font-family: 'PingFangSC-Regular','PingFang SC';
+    font-weight: 400;
+    color: rgba(23, 26, 29, 0.8);
+
+    &__header {
+      height: 40px;
+      border-radius: 4px;
+
+      thead {
+        th {
+          font-size: 14px;
+          font-weight: normal;
+          color: #171A1D;
+          background-color: #f5f5f5 !important;
+        }
+      }
+      &-wrapper {
+        .el-table-column--selection>.cell {
+          height: 20px;
+        }
+      }
+    }
+
+    &__body-wrapper {
+      .el-button [class*='el-icon-']+span {
+        margin-left: 1px;
+      }
+
+      tr.hover-row>td.el-table__cell {
+        background-color: $--table-hover-bg-color;
+      }
+
+      .el-table-column--selection>.cell {
+        height: 20px;
+      }
+    }
+
+    .el-dropdown-link {
+      cursor: pointer;
+      color: var(--el-color-primary);
+      margin-left: 10px;
+    }
+
+    .el-dropdown,
+    .el-icon-arrow-down {
+      font-size: 14px;
+    }
+
+    &__expand-icon {
+      height: 16px;
+      line-height: 16px;
+
+      .el-icon {
+        font-size: 16px;
+        transform: translateY(4px);
+
+        svg {
+          display: none;
+        }
+
+        &::before {
+          width: 1em;
+          height: 1em;
+          content: url(../icons/svg/arrow-right-s-fill.svg);
+        }
+      }
+    }
+  }
+
+  /*------------- Button  -------------**/
+  .el-button {
+    --el-button-hover-bg-color: #fff !important;
+    --el-button-hover-text-color: var(--el-color-primary)!important;
+    --el-button-hover-border-color: var(--el-color-primary) !important;
+  }
+
+  .el-button--primary {
+    --el-button-bg-color: var(--el-color-primary) !important;
+    --el-button-active-bg-color: var(--el-color-primary)!important;
+    --el-button-active-border-color: var(--el-color-primary) !important;
+    --el-button-hover-bg-color: var(--el-button-hover-color) !important;
+    --el-button-hover-text-color: #fff !important;
+    --el-button-hover-border-color: var(--el-button-hover-color) !important;
+  }
+
+  .el-button--primary.is-plain {
+    --el-button-bg-color: #fff !important;
+    --el-button-text-color: var(--el-color-primary) !important;
+    --el-button-border-color: var(--el-color-primary) !important;
+    --el-button-hover-text-color: var(--el-color-primary) !important;
+    --el-button-hover-border-color: var(--el-color-primary) !important;
+    --el-button-hover-bg-color: var(--el-color-bg-light) !important;
+    --el-button-active-text-color: var(--el-color-primary) !important;
+  }
+
+  .el-button--primary.is-link:hover {
+    --el-button-hover-link-text-color: var(--el-color-primary) !important;
+  }
+
+  .el-button--primary.is-link {
+    --el-button-text-color: var(--el-color-primary) !important;
+  }
+
+  .el-button--danger.is-link {
+    --el-button-text-color: #E60012 !important;
+  }
+
+  .el-button--danger.is-link:not(.is-disabled):focus {
+    color: #E60012;
+    outline: none;
+  }
+
+  .el-button--primary.is-link:not(.is-disabled):focus {
+    color: var(--el-color-primary);
+    outline: none;
+  }
+
+  .el-button--text:not(.is-disabled):hover {
+    color: var(--el-color-primary);
+  }
+
+  .el-button.is-disabled {
+    background-color: var(--el-color-bg-light) !important;
+    border-color: var(--el-color-bg-light) !important;
+    color: #C5C4C6 !important;
+    font-weight: 200;
+  }
+
+  /*------------- Switch  -------------**/
+  .el-switch {
+    --el-switch-on-color: var(--el-color-primary) !important;
+    --el-switch-off-color: #c2c2c2 !important;
+  }
+
+  .el-divider--horizontal {
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+
+  .el-breadcrumb__inner,
+  .el-breadcrumb__inner a {
+    font-weight: 400 !important;
+  }
+
+  .el-upload {
+    input[type='file'] {
+      display: none !important;
+    }
+  }
+
+  .el-upload__input {
+    display: none;
+  }
+
+  .cell {
+    .el-tag {
+      margin-right: 0px;
+    }
+  }
+
+  .small-padding {
+    .cell {
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+  }
+
+  .fixed-width {
+    .el-button--mini {
+      padding: 7px 10px;
+      width: 60px;
+    }
+  }
+
+  .status-col {
+    .cell {
+      padding: 0 10px;
+      text-align: center;
+
+      .el-tag {
+        margin-right: 0px;
+      }
+    }
+  }
+
+  /*-------------Dialog-------------**/
+  .el-overlay {
+    overflow: hidden;
+
+    .el-overlay-dialog {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+
+      .el-dialog {
+        margin: 0 auto !important;
+        padding: 0;
+        box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+        .el-dialog__body {
+          padding: 15px;
+        }
+      }
+    }
+  }
+
+  .el-dialog__header {
+    padding: 0 20px !important;
+    margin-right: 0 !important;
+    line-height: 54px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .el-dialog__headerbtn {
+    height: 60px;
+
+    .el-dialog__close {
+      font-size: 20px;
+      color: #666;
+    }
+  }
+
+  .el-dialog__body {
+    padding: 10px 20px !important;
+    max-height: calc(90vh - 111px) !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .el-dialog__title {
+    font-size: 16px;
+    color: #333;
+    font-family: 'PingFangSC-Semibold', 'PingFang SC Semibold', 'PingFang SC';
+    font-weight: 500;
+  }
+
+  .el-dialog__footer {
+    height: 56px;
+    padding: 0 12px !important;
+    line-height: 56px;
+    border-top: 1px solid #eee;
+
+    .el-button {
+      min-width: 76px;
+    }
+  }
+
+
+
+  // refine element ui upload
+  .upload-container {
+    .el-upload {
+      width: 100%;
+
+      .el-upload-dragger {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  }
+
+  // dropdown
+  .el-dropdown-menu {
+    a {
+      display: block;
+    }
+  }
+
+  // fix date-picker ui bug in filter-item
+  .el-range-editor.el-input__inner {
+    display: inline-flex !important;
+  }
+
+  // to fix el-date-picker css style
+  .el-range-separator {
+    box-sizing: content-box;
+  }
+
+  .el-menu--collapse>div>.el-submenu>.el-submenu__title .el-submenu__icon-arrow {
+    display: none;
+  }
+
+  .el-dropdown .el-dropdown-link {
+    color: var(--el-color-primary) !important;
+  }
+
+  /*------------- tree  -------------**/
+  .el-tree {
+    margin-top: 15px;
+
+    &-node {
+      font-size: 14px;
+      color: #333;
+      font-family: 'PingFangSC-Regular', 'PingFang SC';
+      font-weight: 400;
+
+      &__content {
+        height: 35px;
+        margin-bottom: 0;
+
+        &:hover {
+          background-color: var(--el-color-bg-light);
+          color: var(--el-color-primary);
+
+          .el-icon {
+            color: var(--el-color-primary) !important;
+          }
+        }
+      }
+
+      &__expand-icon {
+        color: #333 !important;
+      }
+
+      &.is-current.is-focusable {
+        .el-tree-node__content {
+          //background-color: #eaf3fe;
+          //color: var(--el-color-primary);
+
+          //.el-icon {
+          //  color: var(--el-color-primary) !important;
+          //}
+        }
+      }
+    }
+  }
+
+  /*------------- pagination  -------------**/
+  .pagination-container {
+    margin: 20px 0 4px;
+    padding: 0 !important;
+  }
+
+  .el-pagination button {
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  .el-pagination.is-background .el-pager li {
+    background-color: #fff;
+    border: 1px solid rgba(229, 229, 230, 1);
+    color: #666;
+
+    &:hover {
+      border-color: var(--el-color-primary);
+      //color: var(--el-color-primary);
+    }
+  }
+
+  .el-pagination {
+
+    .btn-prev,
+    .btn-next,
+    .el-pager li {
+      height: 28px;
+      width: 28px;
+      min-width: 24px;
+      min-height: 24px;
+    }
+
+    &__jump {
+      font-size: 12px;
+      font-family: 'MicrosoftYaHei', '微软雅黑', 'MicrosoftYaHei', '微软雅黑';
+      font-weight: normal;
+      color: #666;
+
+      .el-input {
+        width: 48px;
+
+        &__inner {
+          height: 26px;
+        }
+      }
+    }
+
+    &__sizes {
+      height: 28px;
+
+      .el-select {
+        line-height: 28px;
+
+        &__wrapper {
+          min-height: 28px;
+        }
+
+        .el-input {
+          width: 82px;
+
+          &__wrapper {
+            padding: 1px 8px;
+          }
+
+          &__inner {
+            height: 26px;
+            font-size: 12px;
+            font-family: 'MicrosoftYaHei', '微软雅黑', 'MicrosoftYaHei', '微软雅黑';
+            font-weight: normal;
+            color: #666;
+          }
+        }
+      }
+    }
+  }
+
+  .el-pagination.is-background .btn-next.is-disabled,
+  .el-pagination.is-background .btn-next:disabled,
+  .el-pagination.is-background .btn-prev.is-disabled,
+  .el-pagination.is-background .btn-prev:disabled,
+  .el-pagination.is-background .el-pager li.is-disabled,
+  .el-pagination.is-background .el-pager li:disabled {
+    background-color: rgba(245, 245, 245, 1);
+    border-color: rgba(229, 229, 230, 1);
+    color: #666;
+  }
+
+  /*------------- radio  -------------**/
+  .el-radio-group {
+    .el-radio {
+      margin-right: 24px;
+
+      &__label {
+        font-size: 14px;
+        color: #171A1D;
+        font-family: 'PingFangSC-Regular', 'PingFang SC';
+      }
+
+      &:last-child {
+        margin-right: 0 !important;
+      }
+    }
+  }
+
+  /*------------- input  -------------**/
+  .el-input,
+  .el-textarea {
+    &__inner {
+      font-family: 'PingFangSC-Regular', 'PingFang SC';
+      font-weight: 400;
+      font-size: 14px !important;
+      color: #000 !important;
+
+      //box-shadow: 0 0 0px 1000px #fff inset !important;
+      &::placeholder {
+        font-size: 14px;
+        color: #999;
+      }
+    }
+  }
+
+  /*------------- checkbox  -------------**/
+  .el-checkbox {
+    &__label {
+      font-size: 14px !important;
+      color: #333;
+      font-family: 'PingFangSC-Regular', 'PingFang SC';
+      font-weight: 400;
+    }
+  }
+  .el-checkbox {
+    &.is-checked {
+      .el-checkbox__label {
+        color: rgba(23, 26, 29, 0.6);
+      }
+
+      .el-checkbox__inner {
+        background-color: var(--el-color-primary);
+        border-color: var(--el-color-primary);
+      }
+    }
+  }
+
+  /*------------- divider  -------------**/
+  .el-divider--horizontal {
+    margin: 20px 0 !important;
+  }
+
+  /*-------------  drawer  --------------**/
+  .el-drawer.rtl {
+    transition: none;
+    .el-drawer__header {
+      margin: 0;
+      padding: 0 20px;
+      height: 54px;
+      line-height: 54px;
+      border-bottom: 1px solid #ededed;
+      font-family: 'PingFangSC-Semibold', 'PingFang SC Semibold', 'PingFang SC';
+      font-weight: 600;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .el-drawer__body {
+      font-size: 14px;
+      font-family: 'PingFangSC-Regular', 'PingFang SC';
+      font-weight: 400;
+      color: #171A1D;
+      line-height: 21px;
+    }
+
+    .el-drawer__footer {
+      height: 54px;
+      padding: 0 20px;
+      line-height: 54px;
+      border-top: 1px solid #ededed;
+      text-align: right;
+
+      .el-button {
+        width: 76px;
+      }
+    }
+  }
+
+  /*---------------    select tag   --------------------*/
+  .el-select {
+    .el-select__wrapper {
+      .el-tag.el-tag--info {
+        height: 24px;
+        max-width: 105px !important;
+        background-color: var(--el-color-bg-light);
+        border: none;
+        border-radius: 3px;
+        box-shadow: none;
+        font-family: 'PingFangSC-Regular', 'PingFang SC';
+        font-weight: 400;
+        font-size: 12px;
+        color: var(--el-color-primary);
+
+        .el-tag__close {
+          color: var(--el-color-primary);
+        }
+      }
+
+      .el-tag .el-tag__close:hover {
+        background-color: var(--el-color-primary);
+        color: #fff;
+      }
+    }
+  }
+
+  /*---------------    date-picker   --------------------*/
+  .el-date-picker {
+    &__header {
+      &-label {
+        line-height: 18px;
+        cursor: default;
+        &:hover {
+          color: var(--el-text-color-regular);
+        }
+      }
+      &__prev-btn,&__next-btn {
+        line-height: 18px;
+      }
+      .el-picker-panel__icon-btn {
+        margin-top: 0;
+      }
+    }
+  }
+  .el-date-range-picker {
+    .el-picker-panel__icon-btn {
+      margin-top: 0;
+    }
+  }
+}
+
+[color~="#009240"] {
+  --un-text-opacity: 1;
+  color: #009240
+}
+
+[color~="#ea9a20"] {
+  --un-text-opacity: 1;
+  color: #ea9a20
+}
+
+[color~="#d13039"] {
+  --un-text-opacity: 1;
+  color: #d13039
+}

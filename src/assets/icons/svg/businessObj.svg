@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>业务对象</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="24" height="24"></rect>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Apple-TV备份-2" transform="translate(-61.000000, -516.000000)">
+            <g id="业务对象" transform="translate(61.000000, 516.000000)">
+                <mask id="mask-2" fill="white">
+                    <use xlink:href="#path-1"></use>
+                </mask>
+                <g id="蒙版"></g>
+                <path d="M7,6 L7,3 C7,2.44772 7.44772,2 8,2 L16,2 C16.5523,2 17,2.44772 17,3 L17,6 L21,6 C21.5523,6 22,6.44772 22,7 L22,21 C22,21.5523 21.5523,22 21,22 L3,22 C2.44772,22 2,21.5523 2,21 L2,7 C2,6.44772 2.44772,6 3,6 L7,6 Z M9,14 L4,14 L4,20 L20,20 L20,14 L15,14 L15,17 L9,17 L9,14 Z M20,8 L4,8 L4,12 L9,12 L9,10 L15,10 L15,12 L20,12 L20,8 Z M11,12 L11,15 L13,15 L13,12 L11,12 Z M9,4 L9,6 L15,6 L15,4 L9,4 Z" fill="#000000" fill-rule="nonzero" mask="url(#mask-2)"></path>
+            </g>
+        </g>
+    </g>
+</svg>

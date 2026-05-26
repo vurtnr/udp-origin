@@ -1,0 +1,629 @@
+// 尺寸小于1228的设备
+@media (max-width: 1400px) {
+  body {
+    .app-main {
+      overflow-x: scroll;
+      // padding: 0 calc((100vw - 1400px) / 2) !important;
+
+      .default-header {
+        margin: 0 -50px !important;
+      }
+
+      .default-back-config {
+        width: unset;
+        // padding: 0 75px;
+        margin: 0 -55px;
+        overflow-x: auto;
+      }
+    }
+  }
+}
+
+/*1366的设备*/
+@media (width: 1366px) {
+  body {
+
+    .nav-menu {
+      margin-right: 0;
+    }
+
+    // UI框架主体
+    .app-main {
+      padding: 0 50px !important;
+
+      .home-index, .bottom-word {
+        margin: 0 -50px;
+      }
+
+      .index-page {
+        margin: 0 -50px;
+
+        .title-page-comp .mySwiper {
+          height: 258px;
+        }
+
+        .title-page-comp .banner {
+          background-size: 100% 100%;
+        }
+
+        .bottom-list.comp-pos {
+          width: 92%;
+
+          .carouse-main li {
+            .content-img {
+              height: 204px;
+            }
+          }
+        }
+
+        .solid-compontent {
+          width: 86%;
+        }
+      }
+
+      .data-dynamics-group .content1,
+      .data-dynamics-group .content2,
+      .data-dynamics-group .content3,
+      .data-dynamics-group .content4,
+      .data-dynamics-group .content5 {
+        margin: 0;
+      }
+
+      .data-dynamics-group .card-right {
+        width: calc(100% - 95px);
+      }
+
+      .data-dynamics-group .card-right>p {
+        font-size: 16px;
+      }
+
+      // .data-dynamics-group .card-right>p:last-child {
+      //   font-size: 14px;
+      // }
+
+      .card-list-item .img-box {
+        height: 186px;
+      }
+
+      .app-container {
+        height: unset;
+      }
+
+      .index-page-data .search-form {
+        .el-input {
+          width: 90px !important;
+        }
+      }
+
+      .default-back-config {
+        width: unset;
+        padding: 0 75px;
+        margin: 0 -55px;
+        overflow-x: auto;
+      }
+    }
+
+    .remark .remark-con {
+      width: 95% !important;
+    }
+
+    .staff-tree .el-tree-node .custom-node {
+      padding-left: 0;
+    }
+
+    /*------------------
+        系统管理模块
+      -------------------*/
+    // .user-table .search .form-btns {
+    //   right: 50px;
+    // }
+
+    .user-wrapper .scroll-area {
+      height: calc(100vh - 336px);
+    }
+
+    /*------------------
+        登录
+      -------------------*/
+    .login {
+      background-image: url(../images/login_bg1366_02.png) !important;
+    }
+
+    .login-form {
+      right: 5% !important;
+    }
+
+    .yonghong-detail {
+      margin: 0 -50px !important
+    }
+
+    .detail-info {
+      margin: 20px calc((100vw - 1100px) / 2) 0 !important;
+    }
+  }
+}
+
+
+/*1440的设备*/
+@media (width: 1440px) {
+  body {
+
+    // background-color: blue !important;
+    // UI框架主体
+    .app-main {
+      padding: 0 50px !important;
+
+      .home-index,.bottom-word {
+        margin: 0 -50px;
+      }
+    }
+
+    // UI框架菜单
+    .nav-menu {
+      width: 520px;
+    }
+
+    .header-search {
+      width: 33%;
+      margin: 0 calc(32% - 450px);
+    }
+
+    /*------------------
+      首页
+    -------------------*/
+    .index-page {
+      margin: 0 -50px;
+
+      .title-page-comp .mySwiper {
+        height: 286px;
+      }
+
+      .title-page-comp .banner {
+        background-size: 100% 100%;
+      }
+
+      .bottom-list.comp-pos {
+        width: 83%;
+
+        .carouse-main li {
+          .content-img {
+            height: 204px;
+          }
+        }
+      }
+
+      .solid-compontent {
+        width: 86%;
+      }
+    }
+
+    .staff-tree .el-tree-node .custom-node {
+      padding-left: 0;
+    }
+
+    /*------------------
+      系统管理模块
+    -------------------*/
+    // .user-table .search .form-btns {
+    //   right: 50px;
+    // }
+
+    .user-wrapper .scroll-area {
+      height: calc(100vh - 336px);
+    }
+
+    .yonghong-detail {
+      margin: 0 -50px !important
+    }
+
+    .detail-info {
+      margin: 20px calc((100vw - 1100px) / 2) 0 !important;
+    }
+  }
+}
+
+/*1680的设备*/
+@media (width: 1680px) {
+  body {
+    .app-main {
+      padding: 0 calc((100vw - 1400px) / 2) !important;
+
+      .home-index, .bottom-word {
+        margin: 0 calc((-100vw + 1400px) / 2);
+      }
+    }
+
+    .login-form {
+      right: 7% !important;
+    }
+
+    .index-page {
+      margin: 0 -140px;
+
+      .title-page-comp .banner {
+        background-size: 100% 100%;
+      }
+    }
+
+    .yonghong-detail {
+      margin: 0 -140px !important
+    }
+
+    .detail-info {
+      margin: 20px calc((100vw - 1280px) / 2) 0 !important;
+    }
+  }
+}
+
+// .devicePixelRatio-one-big, .devicePixelRatio-one-middle {
+//   body {
+//     #app {
+//       //min-width: unset !important;
+//     }
+//     .index-page {
+//       //margin: 0 -50px;
+
+//       // 首页 -> 回到顶部
+//       .el-backtop {
+//         right: 4px !important;
+
+//       }
+//     }
+
+//     .user-wrapper .scroll-area {
+//       height: calc(100vh - 335px) !important;
+//     }
+
+//     .user-wrapper .part-tree .el-tree {
+//       height: calc(100% - 20px) !important;
+//     }
+//   }
+// }
+
+@media screen and (max-width:1365px) {
+  body {
+    #app {
+      .nav-menu {
+        margin-right: 0;
+      }
+
+      .app-main {
+        padding: 0 50px !important;
+
+        .home-index, .bottom-word {
+          margin: 0 -50px;
+        }
+
+        //overflow-x: auto !important;
+        .index-page {
+          margin: 0 -50px;
+
+          .title-page-comp .mySwiper {
+            //height: 258px;
+          }
+
+          .title-page-comp .banner {
+            background-size: 100% 100%;
+          }
+
+          .bottom-list.comp-pos {
+            width: 92%;
+
+            .carouse-main li {
+              .content-img {
+                height: 204px;
+              }
+            }
+          }
+
+          .solid-compontent {
+            width: 86%;
+          }
+        }
+
+        .data-dynamics-group .content1,
+        .data-dynamics-group .content2,
+        .data-dynamics-group .content3,
+        .data-dynamics-group .content4,
+        .data-dynamics-group .content5 {
+          margin: 0;
+        }
+
+        .data-dynamics-group .card-right {
+          width: calc(100% - 95px);
+        }
+
+        .data-dynamics-group .card-right>p {
+          font-size: 16px;
+        }
+
+        // .data-dynamics-group .card-right>p:last-child {
+        //   font-size: 14px;
+        // }
+
+        .card-list-item .img-box {
+          //height: 186px;
+        }
+
+        .app-container {
+          height: unset;
+        }
+
+        .index-page-data .search-form {
+          .el-input {
+            width: 90px !important;
+          }
+        }
+
+        .default-back-config {
+          width: unset;
+          padding: 0 75px;
+          margin: 0 -55px;
+          overflow-x: auto;
+        }
+      }
+
+      .remark .remark-con {
+        width: 95% !important;
+      }
+
+      .detail-info {
+        margin: 20px calc((100vw - 1100px) / 2) 0 !important;
+      }
+    }
+
+
+
+    // .carouse-main .carouse-con .content-img {
+    //   height: 186px !important;
+    // }
+
+    .yonghong-detail {
+      margin: 0 -50px !important
+    }
+  }
+}
+
+@media screen and (min-width:1367px) and (max-width:1439px) {
+  body {
+    .app-main {
+      //min-width: 1400px;
+      padding: 0 50px !important;
+      //overflow-x: auto !important;
+
+      .home-index, .bottom-word {
+        margin: 0 -50px;
+      }
+    }
+
+    // .carouse-main .carouse-con .content-img {
+    //   height: 186px !important;
+    // }
+    .yonghong-detail {
+      margin: 0 -50px !important
+    }
+
+    .detail-info {
+      margin: 20px calc((100vw - 1100px) / 2) 0 !important;
+    }
+
+    // .title-page-comp .banner {
+    //   background-size: 100% 100%;
+    // }
+  }
+}
+
+@media screen and (min-width:1441px) and (max-width:1679px) {
+  body {
+
+    // background-color: blue !important;
+    // UI框架主体
+    .app-main {
+      overflow-x: scroll;
+      padding: 0 calc((100vw - 1400px) / 2) !important;
+      .home-index, .bottom-word {
+        margin: 0 calc((-100vw + 1400px) / 2);
+      }
+    }
+
+    //  .default-header {
+    //    margin: 0 calc((-100vw + 1400px)/2) !important;
+    //  }
+    //
+    //  .default-back-config {
+    //    width: unset;
+    //    // padding: 0 75px;
+    //    margin: 0 -55px;
+    //    overflow-x: auto;
+    //  }
+    //}
+    //
+    //// UI框架菜单
+    //.nav-menu {
+    //  width: 760px;
+    //}
+
+    /*------------------
+      首页
+    -------------------*/
+    //.index-page {
+    //  margin: 0 calc((-100vw + 1400px) / 2);
+    //
+    //  // 首页 -> 回到顶部
+    //  .el-backtop {
+    //    right: 4px !important;
+    //
+    //  }
+    //
+    //  .title-page-comp .banner {
+    //    background-size: 100% 100%;
+    //  }
+    //}
+
+    .hot-list__title .title_name,
+    .review-list__name {
+      max-width: 7rem;
+    }
+
+    .staff-tree .el-tree-node .custom-node {
+      padding-left: 0;
+    }
+
+    /*------------------
+      系统管理模块
+    -------------------*/
+    // .user-table .search .form-btns {
+    //   right: 50px;
+    // }
+
+    .user-wrapper .scroll-area {
+      height: calc(100vh - 336px);
+    }
+
+    // .carouse-main .carouse-con .content-img {
+    //   height: 204px !important;
+    // }
+    .yonghong-detail {
+      margin: 0 calc((-100vw + 1400px)/2) !important
+    }
+
+    .app-container {
+      height: unset;
+    }
+
+    .detail-info {
+      margin: 20px calc((100vw - 1100px) / 2) 0 !important;
+    }
+  }
+}
+
+@media screen and (min-width:1681px) and (max-width:1919px) {
+  body {
+    // UI框架主体
+    // .app-main {
+    //   padding: 0 calc((100vw - 1400px) / 2) !important;
+    // }
+
+    // UI框架菜单
+    // .nav-menu {
+    //   width: 760px;
+    // }
+
+    /*------------------
+      首页
+    -------------------*/
+    .index-page {
+      //margin: 0 -50px;
+
+      // 首页 -> 回到顶部
+      .el-backtop {
+        right: 4px !important;
+
+      }
+
+      .title-page-comp .banner {
+        background-size: 100% 100%;
+      }
+    }
+
+    .hot-list__title .title_name,
+    .review-list__name {
+      max-width: 7rem;
+    }
+
+    .staff-tree .el-tree-node .custom-node {
+      padding-left: 0;
+    }
+
+    /*------------------
+      系统管理模块
+    -------------------*/
+    // .user-table .search .form-btns {
+    //   right: 50px;
+    // }
+
+    .user-wrapper .scroll-area {
+      height: calc(100vh - 336px);
+    }
+
+    // .carouse-main .carouse-con .content-img {
+    //   height: 204px !important;
+    // }
+    .yonghong-detail {
+      margin: 0 calc((-100vw + 1400px)/2) 
+    }
+  }
+}
+
+@media screen and (min-width:1921px) and  (max-width:2561px){
+  body {
+
+    // background-color: blue !important;
+    // UI框架主体
+    .app-main {
+      padding: 0 calc((100vw - 2040px) / 2) !important;
+
+      .home-index, .bottom-word {
+        margin: 0 calc((-100vw + 2040px) / 2);
+      }
+    }
+    .card-list-item{
+      width: 25%;
+    }
+    .yonghong-detail {
+      margin: 0 calc((-100vw + 2040px)/2) !important;
+    }
+
+    .default-header {
+      margin: 0 calc((-100vw + 2040px)/2) !important;
+    }
+  }
+}
+@media screen and (min-width:2562px) and  (max-width:3841px){
+  body {
+
+    // background-color: blue !important;
+    // UI框架主体
+    .app-main {
+      padding: 0 calc((100vw - 3320px) / 2) !important;
+
+      .home-index, .bottom-word {
+        margin: 0 calc((-100vw + 3320px) / 2);
+      }
+    }
+    .card-list-item{
+      width: 25%;
+    }
+    .yonghong-detail {
+      margin: 0 calc((-100vw + 3320px)/2) !important;
+    }
+
+    .default-header {
+      margin: 0 calc((-100vw + 3320px)/2) !important;
+    }
+  }
+}
+
+@media screen and (width:1536px) {
+  body {
+    .detail-info {
+      margin: 20px calc((100vw - 1136px) / 2) 0 !important;
+    }
+
+    .index-page {
+      //margin: 0 -50px;
+
+      .title-page-comp .mySwiper {
+        //height: 342px;
+      }
+
+      .title-page-comp .banner {
+        background-size: 100% 100%;
+      }
+
+      .bottom-list.comp-pos {
+        width: 87%;
+      }
+    }
+  }
+}

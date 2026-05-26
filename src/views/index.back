@@ -1,0 +1,50 @@
+<template>
+  <div class="index-page">
+    <title-page></title-page>
+    <data-assets></data-assets>
+    <data-dynamics></data-dynamics>
+    <bottom-list></bottom-list>
+    <el-backtop :right="36" :bottom="100" />
+    <div class="bottom-word">Copyright©2000-2023 天合光能股份有限公司 © 版权所有</div>
+  </div>
+</template>
+
+<script setup>
+import titlePage from './homePage/titlePage.vue'
+import dataAssets from './homePage/dataAssets.vue'
+import dataDynamics from './homePage/dataDynamics.vue'
+import bottomList from './homePage/bottomList.vue'
+</script>
+
+<style lang="scss">
+.index-page {
+  margin: 0 -100px;
+  background: url("../assets/images/index/home-bag.png") no-repeat center, ;
+  box-shadow: 10000px 10000px 10000px rgba(255, 255, 255, 0.8) inset;
+  display: flex;
+  background-size: cover;
+  justify-content: center;
+  background-attachment: fixed;
+  height: 2000px;
+  // z-index: 80000;
+  .el-backtop {
+    background: url(../assets/icons/svg/arrow-down-s-line.svg) no-repeat center;
+    transform: rotate(180deg);
+    background-size: 25px;
+  }
+
+  .el-backtop__icon {
+    display: none;
+  }
+
+  .bottom-word {
+    position: absolute;
+    top: 2702px;
+    text-align: center;
+    font-size: 12px;
+    width: 100%;
+    height: 30px;
+    color: #a2a2a2;
+  }
+}
+</style>

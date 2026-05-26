@@ -1,0 +1,738 @@
+<template>
+  <div class="default-back-config">
+    <div class="default-back-pos">
+      <div class="default-back-tooltip">
+        <template-layout @dragOpr="dragOprFromSwiper" />
+
+        <div class="operate-layout">
+          <ul class="operate-comps">
+            <li v-for="comp in OPERAT_LIST" :key="comp.name">
+              <el-tooltip class="box-item" effect="dark" :content="comp.name" placement="right">
+                <img
+                  :src="comp.active ? comp.activeIcon : comp.icon"
+                  :alt="comp.alt"
+                  @click="pageOperate(comp)"
+                />
+              </el-tooltip>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="default-back-inner-content">
+      <div class="main-container">
+        <div class="main-container-content">
+          <!--轮播图-->
+          <div class="banner">
+            <div class="rectangle">
+              <div class="tag-config setting" @click.prevent="ConfigDailogShowOpr('swiper')">
+                <img :src="setIcon" alt />
+              </div>
+              <!-- <div class="element">轮播图占位</div> -->
+              <!-- <swiper-post v-if="swiperSet && swiperSet.form" :sourceData="swiperSet.form"></swiper-post> -->
+              <!-- <div style="width: 200px"> LUNBO::{{JSON.stringify(swiperSet.form)}}</div> -->
+              <swiper-banner v-if="swiperSet && swiperSet.form" :sourceData="swiperSet.form"></swiper-banner>
+              <div class="element" v-else>轮播占位</div>
+            </div>
+          </div>
+
+          <div class="main-container-position">
+            <div class="main-container-top-tags">
+              <div class="opr-btns-cont">
+                <div class="tag-config setting pos48px">
+                  <img :src="setIcon" alt @click.prevent="ConfigDailogShowOpr('tags')" />
+                </div>
+                <div class="tag-config rabbish">
+                  <img :src="delIcon" alt @click.prevent="deleteComponent('tags')" />
+                </div>
+              </div>
+
+              <el-tabs
+                v-model="activeName"
+                v-if="tagsListFront"
+                class="demo-tabs"
+                @tab-change="handleChange"
+              >
+                <el-tab-pane
+                  style="width:100%"
+                  v-for="(item,idx) in tagsListFront"
+                  :key="idx"
+                  :label="item.signName"
+                  :name="item.signName"
+                >
+                  <div>TESTT:::{{templatesFront}}</div>
+                  <!--占位符-->
+                  <div class="main-container-position-comp">
+                    <!-- <slot name="positionTemp" /> -->
+                    <component
+                      @ConfigDailogShow="ConfigDailogShowOpr"
+                      v-if="templatesFront  && templatesFront.hasOwnProperty(item.signName)&& templatesFront[item.signName].hasOwnProperty('pos')"
+                      :key="idx"
+                      :tagName="item.signName"
+                      :is="PositionTemp"
+                      :name="`position_${item.signName}`"
+                      @dragleave="dragEnd($event)"
+                    >
+                      <template #templatePos>
+                        <component
+                          v-for="(innerTmp,index) in templatesFront[item.signName].templates"
+                          :key="`${idx}_${index}`"
+                          :is="innerTmp.displayComp"
+                          :name="innerTmp.dictLabel"
+                          :code="innerTmp.dictCode"
+                          :tempIdx="index"
+                          :sourceData="innerTmp.tpBusinessDataRefs"
+                          style="margin-bottom:22px;"
+                        >
+                          <!-- :sourceData="articlesFront[tagsListFront.active].tpBusinessDataRefs." -->
+                          <template #tempateOprBtns>
+                            <div
+                              class="tag-config setting pos48px"
+                              @click.prevent="ConfigDailogShowOpr('comps',idx, innerTmp.dictCode,index, item.signName)"
+                            >
+                              <img :src="setIcon" alt />
+                            </div>
+                            <div
+                              class="tag-config rabbish"
+                              @click.prevent="deleteComponent('comps',idx, innerTmp.dictCode,index, item.signName)"
+                            >
+                              <img :src="delIcon" alt />
+                            </div>
+                          </template>
+                        </component>
+                      </template>
+                    </component>
+                  </div>
+                </el-tab-pane>
+              </el-tabs>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="default-back-setting-box">
+      <!-- 轮播图设置 -->
+      <swipper-setting
+        ref="swiperSet"
+        v-if="initData"
+        :initForm="initData"
+        @getSwipperSetting="setSwipperSetting"
+        v-show="swipperSettingVisible"
+      />
+
+      <!--tag配置-->
+      <tag-setting
+        v-if="initData"
+        :initTagsInfo="initData"
+        @updateTags="setTagsSetting"
+        v-show="tagsSettingVisible"
+      />
+
+      <!--运营组件设置-->
+      <!-- <div>TEST:{{JSON.stringify(initRelateConfig)}}</div> -->
+      <operate-setting
+        v-if="initRelateConfig"
+        ref="operateSetRef"
+        :initRelateConfig="initRelateConfig"
+        :postion="operatePosIdx"
+        :posTmpCode="operatePostTmpId"
+        :tmpIndex="operatePostTmpIndex"
+        @upDateContent="setOperateContent"
+        v-show="compSettingVisble"
+      />
+    </div>
+    <!--发布（立即 定时）-->
+    <el-dialog
+      title="发布"
+      v-model="publishType.visible"
+      width="420px"
+      height="400px"
+      top="5vh"
+      append-to-body
+      @close="publishType.visible = false"
+    >
+      <div class="publish-box">
+        <!-- <div>{{JSON.stringify(publishType)}}</div> -->
+        <el-radio-group v-model="publishType.optType" @change="changePublishOpr">
+          <el-radio label="1" key="1">立即发布</el-radio>
+          <el-radio label="2" key="2">定时发布</el-radio>
+        </el-radio-group>
+
+        <el-date-picker
+          v-if="publishType.optType == 2"
+          v-model="publishType.time"
+          value-format="YYYY-MM-DD"
+          type="date"
+          :disabled-date="disableDateFn"
+        ></el-date-picker>
+      </div>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="publishType.visible = false">取 消</el-button>
+          <el-button @click="submitPublish()" type="primary">提 交</el-button>
+        </div>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+<script setup lang="ts">
+import SwiperBanner from './templates/swiperBanner.vue';
+import SwiperPost from './templates/swiperPost.vue';
+import PositionTemp from './templates/positionTemp.vue';
+import TemplateLayout from './components/TemplateLayout.vue';
+import OperatComp from './components/OperateComp.vue';
+import { OPERAT_LIST } from './config.js';
+import Settings from './components/Settings.vue';
+import MainContent from './components/MainContent.vue';
+import SwipperSetting from './components/SwipperSetting.vue';
+import TagSetting from './components/TagSetting.vue';
+import OperateSetting from './components/OperateSetting.vue';
+import TableTransfer from './components/TableTransfer.vue';
+import setIcon from '@/assets/images/thumbnail/normal_u549.svg';
+import delIcon from '@/assets/images/thumbnail/normal_u602.svg';
+import { getEftPortalData, saveProtalData, publishProtalData } from '@/api/system/defaultConfig/index';
+import { ComponentInternalInstance } from 'vue';
+import { SUBMIT_INFO, TEMPLATES_FRONT_TYPE } from './components/CompnentTypes';
+import { TEMPLATE_COFIG } from './config';
+const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const initTemplatesFront = {
+  "initSignName": {
+    pos: PositionTemp,
+    templates: []
+  }
+};
+const initTagsFront = {
+   id:"",
+   carouselId:"",
+   signName:"initSignName",
+   actRptList:[]
+}
+const initData = ref();
+const swiperSet = ref(null);
+const swipperSettingVisible = ref(true);
+const tagsSettingVisible = ref(false);
+const compSettingVisble = ref(false);
+const swiperPostData = ref({
+  visible: false,
+  data: []
+});
+const publishType = ref({
+  visible: false,
+  optType: '1', //立即发布
+  time: ''
+});
+const operateSetRef = ref(null);
+const activeName = ref('');
+const tagsListFront = ref([initTagsFront]);
+const initRelateConfig = ref([]);
+const templatesFront = ref<TEMPLATES_FRONT_TYPE>({});
+const articlesFront = ref();
+const curPlaceBoxShow = ref(false);
+const curPlaceBox = ref();
+const operatePosIdx = ref();
+const operatePostTmpId = ref();
+const operatePostTmpIndex = ref();
+const submitInfo = ref<SUBMIT_INFO>({
+  id: 0,
+  cpStatus: '00', //00:草稿  12:发布
+  optType: '1', // 0保存 1立即发布 2定时发布
+  publishTime: '',
+  carouselType: '1', //1点选 2箭头
+  timeInterval: '0', //时间间隔
+  imgFileRefs: [], //轮播图列表
+  signLabels: [] //页签列表
+});
+//获取门户配置数据
+const getInitData = async () => {
+  const { data, code } = await getEftPortalData();
+  initData.value = { ...data }; //轮播图初始化
+  tagsListFront.value = data.udpSignDefVos; //标签初始化
+  activeName.value = tagsListFront.value?.[0]?.signName;
+
+  tagsListFront.value.forEach((item: any) => {
+    if (!templatesFront.value.hasOwnProperty(item.signName))
+      //模版初始化
+      templatesFront.value[item.signName] = { pos: PositionTemp };
+    if (!templatesFront.value[item.signName]?.hasOwnProperty('templates')) templatesFront.value[item.signName]['templates'] = {};
+    templatesFront.value[item.signName]['templates'] = item.actRptList.map((tmp: any) => {
+      return {
+        dictCode: tmp.tmpId,
+        dictLabel: TEMPLATE_COFIG[tmp.tmpId].dictLabel,
+        displayComp: TEMPLATE_COFIG[tmp.tmpId].displayComp,
+        tpBusinessDataRefs: tmp.udpActVos //文章初始化
+      };
+    });
+  });
+};
+
+//获取全部配置数据
+const getAllConfigData = () => {
+  submitInfo.value.id = initData.value.id;
+  submitInfo.value.carouselType = swiperSet.value.form.carouselType;
+  submitInfo.value.timeInterval = swiperSet.value.form.timeInterval;
+  submitInfo.value.imgFileRefs = swiperSet.value.form.attachFiles.map((item: any, index: number) => {
+    return {
+      redirectUrl: item.redirectPath, //跳转链接
+      ord: index + 1, // 轮播图片顺序，传数字
+      ossId: item.ossId, // 附件ID
+      title: item.title, // 图片标题  -- 产品把标题和备注合并了，暂时用不到，直接给remark就行
+      remark: item.remark // 图片备注
+    };
+  });
+  Object.keys(templatesFront.value).forEach((_signName) => {
+    if (templatesFront.value[_signName].templates?.length > 0) {
+      submitInfo.value.signLabels.push({
+        signName: _signName,
+        tpBusinessDataRefs: templatesFront.value[_signName].templates.map((item: any, index: number) => {
+          return {
+            tmpId: item.dictCode,
+            busArticleId: item.tpBusinessDataRefs.map((article: any) => {
+              return article.actId;
+            }),
+            ord: index + 1
+          };
+        })
+      });
+    }
+  });
+  console.log('测试获取全部数据：' + JSON.stringify(submitInfo.value));
+};
+
+//设置轮播相关配置
+const setSwipperSetting = (swipperVal: any) => {
+  // let swipperVal = swiperSet._rawValue;
+  console.log('getSwipperSetting:' + JSON.stringify(swipperVal));
+  if (Object.keys(swipperVal).length > 0) {
+    submitInfo.value.id = swipperVal.id;
+    submitInfo.value.cpStatus = swipperVal.cpStatus;
+    // submitInfo.value.optType;   //???
+    submitInfo.value.publishTime = swipperVal.publishTime;
+    submitInfo.value.carouselType = swipperVal.carouselType;
+    submitInfo.value.timeInterval = swipperVal.timeInterval;
+    swipperVal.attachFiles.forEach((item: any) => {
+      submitInfo.value.imgFileRefs.push({
+        redirectUrl: item.redirectPath,
+        ord: item.ord,
+        ossId: item.ossId,
+        fileName: item.fileName,
+        fileUrl: item.fileUrl,
+        title: item.title,
+        remark: item.remark
+      });
+    });
+  }
+};
+/** 限制日期 */
+const disableDateFn = (time: any) => {
+  return time.getTime() <= new Date().getTime();
+};
+
+//切换发布方式
+const changePublishOpr = () => {
+  if (publishType.value.optType == 1) {
+    publishType.value.time = '';
+  }
+};
+
+//切换tag
+const handleChange = (val: string) => {
+  console.log('curentTag:::' + JSON.stringify(val));
+  //清空运营位数据
+  //  operateSetRef
+  operateSetRef.value?.clearData();
+  compSettingVisble.value = false;
+};
+
+//设置tag相关配置
+const setTagsSetting = (tagsInfo: any, idx?: Number) => {
+  // console.log('setTagsSetting:' + JSON.stringify(tagsInfo));
+  tagsListFront.value = [...tagsInfo] as any[];
+  activeName.value = tagsInfo[0].signName;
+
+  // console.log('tagsListFront.value::' + JSON.stringify(tagsListFront.value));
+  // if (curSignName) {
+  //   let oldPro = Object.keys(templatesFront.value)[idx];
+  //   templatesFront.value[tagsInfo.idx.signName] = templatesFront.value[oldPro];
+  //   delete templatesFront.value[oldPro];
+  // } else {
+  //   templatesFront.value = {};
+  // }
+  tagsInfo.forEach((item: any) => {
+    // if( templatesFront.value && templatesFront.value.hasOwnProperty(item.signName)){
+    //     templatesFront.value[item.signName] = templatesFront.value
+    // }
+    templatesFront.value[item.signName] = {};
+  });
+};
+
+//设置运营位内容
+const setOperateContent = (addList: any, posIdx: number, tempCode: number, tmpIndex: number) => {
+  console.log('当前tagName:' + activeName.value);
+  templatesFront.value[activeName.value].templates[tmpIndex]['tpBusinessDataRefs'] = addList.map((item: any, index: number) => {
+    return {
+      //数据待调试
+      actAbstract: '',
+      actId: item.busActiveId,
+      actSubTitle: '',
+      actTitle: item.busActiveName,
+      imgFileUrl: '',
+      ord: index + 1,
+      reportId: '',
+      termUserName: ''
+    };
+  });
+};
+
+//切换标签 模版关系数据
+const toggle = (signIdx: any, dictCode: any, tempIdx: any) => {
+  operatePosIdx.value = signIdx; //标签位
+  operatePostTmpId.value = dictCode; //模版ID
+  operatePostTmpIndex.value = tempIdx; //模版位索引
+
+  //初始化运营设置
+  initRelateConfig.value = templatesFront.value[activeName.value]['templates'][operatePostTmpIndex.value].tpBusinessDataRefs.map((item: any) => {
+    return {
+      busActiveName: item.actTitle,
+      busActiveId: item.actId,
+      ...item
+    };
+  });
+};
+
+const ConfigDailogShowOpr = (sign: string, signIdx?: Number, dictCode?: Number, tempIdx?: Number, signName?: string) => {
+  switch (sign) {
+    case 'swiper':
+      tagsSettingVisible.value = false;
+      compSettingVisble.value = false;
+      swipperSettingVisible.value = !swipperSettingVisible.value;
+      break;
+    case 'tags':
+      compSettingVisble.value = false;
+      swipperSettingVisible.value = false;
+      tagsSettingVisible.value = !tagsSettingVisible.value;
+      break;
+    case 'comps':
+      swipperSettingVisible.value = false;
+      tagsSettingVisible.value = false;
+      // compSettingVisble.value = !compSettingVisble.value;
+      compSettingVisble.value = true;
+      toggle(signIdx, dictCode, tempIdx);
+      break;
+  }
+};
+
+const deleteComponent = async (sign: string, signIdx?: Number, dictCode?: Number, tempIdx?: Number, signName?: string) => {
+  switch (sign) {
+    case 'tags':
+      await ElMessageBox.confirm('删除后，容器及期内组件将同步删除，相关配置将被清空，请谨慎操作', '确认要删除此容器？', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        console.log('删除容器');
+        tagsListFront.value = [initTagsFront];
+        activeName.value = '';
+        initData.value.udpSignDefVos = [];
+        templatesFront.value = initTemplatesFront;
+        initRelateConfig.value = [];
+      });
+      break;
+    case 'comps':
+      await ElMessageBox.confirm('删除后相关配置将被清空，请谨慎操作', '确认要删除此组件？', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        console.log('删除组件');
+        templatesFront.value[signName].templates.splice(tempIdx, 1);
+        initRelateConfig.value = [];
+      });
+      break;
+  }
+};
+
+//拖拽 获取拖拽的占位模版
+const dragOprFromSwiper = (box: any) => {
+  console.log('get:::code:::' + box.dictCode);
+  console.log('get:::' + box.dictLabel); //displayComp
+  // console.log("currentTab:::" +  tagsListFront.value.active)
+  curPlaceBox.value = box;
+  if (box.dictCode === 46186901) {
+    if (Object.keys(templatesFront.value[activeName.value]).length === 0) {
+      templatesFront.value[activeName.value] = {
+        pos: PositionTemp,
+        templates: []
+      };
+    }
+  }
+};
+const dragEnd = (event: any) => {
+  let _name = event.target.getAttribute('name');
+  if (_name && curPlaceBox.value.dictCode !== 46186901) {
+    //非占位符
+    let _signName = _name.replace(/position[_]/g, '');
+    templatesFront.value[_signName]['templates'].push({
+      ...curPlaceBox.value
+    });
+  }
+};
+
+//展示轮播
+const swiperShow = (val: any) => {
+  swiperPostData.value.data = val;
+  swiperPostData.value.visible = true;
+};
+
+//保存|发布
+const saveOpr = async (type: 'publish' | 'save') => {
+  getAllConfigData();
+  if (submitInfo.value?.imgFileRefs.length === 0) {
+    proxy?.$modal.msgError(`轮播图设置不能为空！`);
+    return;
+  }
+  if (submitInfo.value?.signLabels.length === 0) {
+    proxy?.$modal.msgError(`标签设置不能为空！`);
+    return;
+  }
+  if (type === 'save') {
+    const { data, code } = await saveProtalData(submitInfo.value);
+    if (code === 200) proxy?.$modal.msgSuccess('保存成功！');
+  } else {
+    const { data, code } = await publishProtalData(submitInfo.value);
+    if (code === 200) proxy?.$modal.msgSuccess('发布成功');
+  }
+};
+
+//发布提交
+const submitPublish = () => {
+  submitInfo.value.publishTime = publishType.value.optType == 1 ? '' : publishType.value.time;
+  submitInfo.value.optType = publishType.value.optType;
+  saveOpr('publish');
+  publishType.value.visible = false;
+};
+
+//页面操作
+const pageOperate = (item: any) => {
+  switch (item.alt) {
+    case 'preview':
+      //预览到首页
+      break;
+    case 'save':
+      submitInfo.value.optType = '0';
+      submitInfo.value.cpStatus = '00';
+      saveOpr('save');
+      break;
+    case 'publish':
+      submitInfo.value.cpStatus = '12';
+      publishType.value.visible = true;
+      break;
+    case 'exit':
+      //退出到首页
+      break;
+  }
+};
+onMounted(() => {
+  getInitData();
+  // if (swiperSet.value) {
+  //   swiperShow(swiperSet.value.form);
+  // }
+});
+</script>
+
+<style lang="scss" scoped>
+.opr-btns-cont {
+  position: relative;
+  z-index: 1000;
+}
+.default-back-config {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-content: flex-start;
+  //margin: 37px -100px;
+}
+
+.default-back-pos {
+  width: 5%;
+  margin-right: 2%;
+}
+
+.default-back-tooltip {
+  width: 5%;
+  position: fixed;
+  left: 1%;
+  margin-top: 35px;
+}
+.operate-layout {
+  margin-bottom: 21px;
+  .operate-comps {
+    box-shadow: 1px 1px 4px rgba(91, 90, 90, 0.5);
+    width: 42px;
+    height: auto;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background-color: #fff;
+    border-radius: 22px;
+    align-items: center;
+    margin: 0;
+    padding-top: 28px;
+    li {
+      width: 20px;
+      height: 20px;
+      margin-bottom: 42px;
+      cursor: pointer;
+    }
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+.default-back-inner-content {
+  //flex: 1;
+  min-width: 1040px;
+  width: 80%;
+  margin-top: 35px;
+}
+
+.default-back-setting-box {
+  // width: 20%;
+  flex: 1;
+}
+@media (width: 1366px) {
+  .default-back-config {
+    //margin: 0 -50px;
+  }
+}
+@media (width: 1440px) {
+  .default-back-config {
+    //margin: 0 -50px;
+  }
+}
+
+.main-container {
+  width: 100%;
+  box-shadow: 1px 1px 3px rgba(91, 90, 90, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: auto;
+  padding: 0 16px;
+  background-color: #fff;
+}
+.main-container-content {
+  width: 100%;
+}
+.banner {
+  width: 100%;
+  min-height: 212px;
+  padding: 2px 2px 2px 2px;
+  background-color: rgba(255, 255, 255, 0);
+  box-sizing: border-box;
+  margin-top: 10px;
+}
+.rectangle {
+  width: 100%;
+  min-height: 212px;
+  padding: 2px 2px 2px 2px;
+  border: 1px dashed #1e62ff;
+  background-color: #eaf4fb;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.element {
+  width: 180px;
+  height: 32px;
+  padding: 2px 2px 2px 2px;
+  background-color: #eaf4fb;
+  box-sizing: border-box;
+  font-family: 'PingFangSC-Regular', 'PingFang SC', sans-serif;
+  color: #333333;
+  text-align: center;
+  line-height: normal;
+}
+
+.main-container-top-tags {
+  position: relative;
+  .ul {
+    width: 100%;
+    min-height: 68px;
+    box-sizing: border-box;
+    list-style: none;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    .li {
+      text-decoration: #eeeeee;
+      color: #171a1d;
+      cursor: pointer;
+      + .li {
+        margin-left: 58px;
+      }
+      &:hover {
+        text-underline-position: above;
+      }
+    }
+  }
+}
+.main-container-position {
+}
+.main-container-position-comp {
+  width: 100%;
+  min-height: 451px;
+  padding: 2px 2px 2px 2px;
+  border: 1px dashed transparent;
+  background-color: rgba(255, 255, 255, 0);
+  box-sizing: border-box;
+  position: relative;
+}
+.tag-config {
+  z-index: 2000;
+  width: 28px;
+  height: 28px;
+  border-radius: 28px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 1px 1px 4px rgba(91, 90, 90, 0.5);
+  cursor: pointer;
+}
+.setting {
+  background-color: #127cf8;
+}
+.rabbish {
+  background-color: #ff647a;
+}
+.pos48px {
+  right: 48px;
+}
+.el-tabs__content {
+  width: 100%;
+  padding: 32px;
+  color: #6b778c;
+  font-size: 32px;
+  font-weight: 600;
+}
+.el-tabs__header {
+  width: 60%;
+  margin: 10px auto;
+}
+
+.publish-box {
+  display: flex;
+  flex-direction: column;
+  :deep(.el-date-editor--date) {
+    margin-top: 12px;
+  }
+}
+</style>

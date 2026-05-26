@@ -1,0 +1,1 @@
+import{U as n}from"./chunk-lodash-5aafade4.js";import{b as o}from"./screen-efd0f46d.js";const t=()=>{const t=o();return{addHistorySnapshot:n.debounce(function(){t.addSnapshot()},300,{trailing:!0}),redo:n.throttle(function(){t.reDo()},100,{leading:!0,trailing:!1}),undo:n.throttle(function(){t.unDo()},100,{leading:!0,trailing:!1})}};export{t as u};

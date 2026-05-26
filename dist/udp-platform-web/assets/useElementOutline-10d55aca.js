@@ -1,0 +1,1 @@
+import{k as o}from"./chunk-vendors-common-4dbc4f3e.js";const l=l=>({outlineWidth:o(()=>{var o;return(null==(o=l.value)?void 0:o.width)??0}),outlineStyle:o(()=>{var o;return(null==(o=l.value)?void 0:o.style)||"solid"}),outlineColor:o(()=>{var o;return(null==(o=l.value)?void 0:o.color)||"#d14424"})});export{l as u};

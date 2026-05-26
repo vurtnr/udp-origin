@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>柱线图</title>
+    <g id="柱线图" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-4" transform="translate(8.000000, 9.000000)">
+            <rect id="矩形" fill="#5B8FF9" x="0" y="17.9916779" width="5" height="11.4931641" rx="1"></rect>
+            <rect id="矩形备份-7" fill="#5B8FF9" x="17.98" y="17.9916779" width="5" height="11.4931641" rx="1"></rect>
+            <rect id="矩形备份-8" fill="#5B8FF9" x="26.97" y="13.9306428" width="5" height="15.5541992" rx="1"></rect>
+            <rect id="矩形备份-6" fill="#5B8FF9" x="8.99" y="9.98337716" width="5" height="19.5014648" rx="1"></rect>
+            <path d="M0,7.94138497 C5.32063802,1.54099434 9.48730469,-0.990581177 12.5,0.346658406 C17.019043,2.35251778 15.9794922,7.94138497 20.4726563,9.98337716 C23.468099,11.3447053 27.296875,9.628836 31.9589844,4.8357693" id="路径-3" stroke="#61DDAA"></path>
+        </g>
+    </g>
+</svg>

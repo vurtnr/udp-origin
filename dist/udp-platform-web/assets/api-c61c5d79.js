@@ -1,0 +1,1 @@
+import{s}from"./main-e9108609.js";const e=()=>s({url:"/metaAssets/homePage/summary",method:"get"}),t=()=>s({url:"/metaAssets/homePage/domainAssets",method:"get"}),o=()=>s({url:"/metaAssets/metaDocument/hotTopAssetsList",method:"get"});function m(e){return s({url:"/onestop/osKnowledgeZone/list",method:"get",params:e})}export{o as a,t as d,m as g,e as s};
